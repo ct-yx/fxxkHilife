@@ -3,6 +3,7 @@ import 'package:prism_ui/prism_ui.dart';
 
 import '../app_state.dart';
 import '../widgets/ui.dart';
+import 'legal_page.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key, required this.appState});
@@ -153,6 +154,16 @@ class SettingsPage extends StatelessWidget {
             CardPageRoute<void>(
               builder: (_) => DiagnosticsPage(appState: appState),
             ),
+          ),
+        ),
+        SectionHeader('法律与隐私', caption: '许可证、日志分享和使用边界'),
+        ActionRow(
+          title: '法律与隐私',
+          subtitle: '查看许可证、免责声明、日志隐私和反馈授权',
+          leading: const Text('§'),
+          trailing: const GlyphIcon(Glyphs.chevronForward, size: 18),
+          onPressed: () => Navigator.of(context).push(
+            CardPageRoute<void>(builder: (_) => const LegalPage()),
           ),
         ),
         const SizedBox(height: 8),

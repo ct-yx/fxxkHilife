@@ -1,5 +1,9 @@
 # Third-party notices
 
+## Project license and legal boundary
+
+Original project code is released under [GPL-3.0-or-later](LICENSE). The complete use, privacy, reverse-engineering, feedback, warranty, and liability terms are in [docs/LEGAL.md](docs/LEGAL.md) and [docs/LEGAL_EN.md](docs/LEGAL_EN.md). These documents do not replace the license text or any third-party notice below.
+
 ## OpenFreebuds
 
 This repository contains a versioned reference snapshot of the upstream [OpenFreebuds](https://github.com/melianmiko/OpenFreebuds) project at commit `249cf68a0fe46431bcccd6a7432c44db3649942c`:

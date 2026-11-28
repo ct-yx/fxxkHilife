@@ -162,7 +162,8 @@ Branch and tag builds run on GitHub Actions. Download development builds from Ac
 
 ---
 
-## Disclaimer
+## Legal, privacy, and disclaimer
 
-For educational and personal research purposes only. Commercial use is prohibited.
-Use at your own risk. This project is not affiliated with HUAWEI or HONOR.
+Original project code is released under [GPL-3.0-or-later](./LICENSE). The complete terms covering project identity, licensing, reverse-engineering boundaries, device and firmware risks, updates, log privacy, QQ rules, feedback licensing, warranties, and liability are in [`docs/LEGAL_EN.md`](./docs/LEGAL_EN.md), with the Chinese version in [`docs/LEGAL.md`](./docs/LEGAL.md).
+
+This project is not affiliated with HUAWEI or HONOR. Review and redact diagnostic logs before sharing; they may contain earbud name, firmware, Bluetooth address, connection data, stack traces, and raw protocol hex data when explicitly enabled.
