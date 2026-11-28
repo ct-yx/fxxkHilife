@@ -854,7 +854,13 @@ class DeviceRepository : ConnectionManagerHost {
      * jobs shared the response-id lane and a 2b6c ACK could be mistaken for the read-back result.
      */
     private suspend fun recoverAutoLowLatencyIfEnabled() {
-        if (!isAutoLowLatencyEnabled()) return
+        if (!isAutoLowLatencyEnabled()) {
+            LogBuffer.i(
+                "SPP",
+                "Auto low latency recovery skipped preference=false current=${stateStore.props.value.lowLatency}",
+            )
+            return
+        }
 
         val maxAttempts = 3
         LogBuffer.i("SPP", "Auto low latency recovery start current=${stateStore.props.value.lowLatency}")

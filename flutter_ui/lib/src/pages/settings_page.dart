@@ -54,7 +54,7 @@ class SettingsPage extends StatelessWidget {
         SectionHeader('连接偏好'),
         ActionRow(
           title: '自动低延迟',
-          subtitle: '连接已保存设备后自动开启低延迟',
+          subtitle: '连接已保存设备后自动开启；关闭后不会主动修改耳机当前状态',
           trailing: Switch(
             value: settings.autoLowLatency,
             onChanged: (value) => appState.run(

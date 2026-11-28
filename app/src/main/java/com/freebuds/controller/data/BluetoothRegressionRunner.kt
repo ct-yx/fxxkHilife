@@ -97,6 +97,7 @@ data class BluetoothRegressionState(
 class BluetoothRegressionRunner(
     private val context: Context,
     private val repository: DeviceRepository,
+    private val settingsRepository: SettingsRepository = SettingsRepository(context.applicationContext),
 ) {
     private val appContext = context.applicationContext
     private val connectionManager = repository.connectionManager
@@ -198,9 +199,7 @@ class BluetoothRegressionRunner(
         // session. The byte budget, rather than a line count, is the active test-mode limit.
         LogBuffer.clear()
         try {
-            val originalAutoLowLatency = appContext
-                .getSharedPreferences(SETTINGS_PREFS, Context.MODE_PRIVATE)
-                .getBoolean(AUTO_LOW_LATENCY_KEY, true)
+            val originalAutoLowLatency = settingsRepository.autoLowLatency()
             val device = repository.getRegressionDevice()
 
             LogBuffer.putMetadata("hardwareRegressionIterations", iterations.toString())
@@ -269,10 +268,7 @@ class BluetoothRegressionRunner(
                     detail = "${e.javaClass.simpleName}: ${e.message}",
                 )
             } finally {
-                appContext.getSharedPreferences(SETTINGS_PREFS, Context.MODE_PRIVATE)
-                    .edit()
-                    .putBoolean(AUTO_LOW_LATENCY_KEY, originalAutoLowLatency)
-                    .apply()
+                settingsRepository.setAutoLowLatency(originalAutoLowLatency)
                 try {
                     ensureDisconnected()
                 } catch (e: Exception) {
@@ -1362,16 +1358,11 @@ class BluetoothRegressionRunner(
     }
 
     private fun setAutoLowLatencyPreference(enabled: Boolean) {
-        appContext.getSharedPreferences(SETTINGS_PREFS, Context.MODE_PRIVATE)
-            .edit()
-            .putBoolean(AUTO_LOW_LATENCY_KEY, enabled)
-            .apply()
+        settingsRepository.setAutoLowLatency(enabled)
         LogBuffer.i("HwTest", "auto_low_latency_preference=$enabled")
     }
 
-    private fun currentAutoLowLatency(): Boolean = appContext
-        .getSharedPreferences(SETTINGS_PREFS, Context.MODE_PRIVATE)
-        .getBoolean(AUTO_LOW_LATENCY_KEY, true)
+    private fun currentAutoLowLatency(): Boolean = settingsRepository.autoLowLatency()
 
     private fun rememberFirmware(value: String?) {
         value?.takeUnless { it.isBlank() }?.let { lastKnownFirmware = it }
@@ -1593,8 +1584,6 @@ class BluetoothRegressionRunner(
             "automatic low-latency write / ACK / read-back",
             "app / Service / Tile / ACL trigger deduplication",
         )
-        private const val SETTINGS_PREFS = "settings"
-        private const val AUTO_LOW_LATENCY_KEY = "auto_low_latency"
         private const val CONNECTION_TIMEOUT_MS = 30_000L
         private const val CONNECTION_READY_TIMEOUT_MS = 12_000L
         private const val DISCONNECT_TIMEOUT_MS = 5_000L
