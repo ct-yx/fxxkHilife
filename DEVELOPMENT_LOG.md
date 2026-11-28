@@ -21,7 +21,7 @@
 - 新增 [`docs/UI_REWRITE_STATUS.md`](docs/UI_REWRITE_STATUS.md) 作为当前 UI 架构、阶段和证据的单一入口。
 - README、英文 README、版本管理、重构计划、Pages 首页和更新清单已同步到当前分支、默认分支和稳定版本事实。
 - 旧 Compose UI、Haze 和壁纸玻璃记录已移至 [`docs/DEVELOPMENT_LOG_LEGACY.md`](docs/DEVELOPMENT_LOG_LEGACY.md)，不再在当前日志页面展示。
-- 清理公开文档中的联系信息、本地绝对路径、JDK 路径、APK 本地路径和设备备份文件名。
+- 清理公开文档中的本地绝对路径、JDK 路径、APK 本地路径和设备备份文件名；QQ 交流群作为公开反馈渠道保留在项目简介中。
 
 ### OpenFreebuds 新型号能力迁移
 

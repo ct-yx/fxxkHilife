@@ -16,6 +16,11 @@
   <a href="https://github.com/ct-yx/fxxkHilife/issues">Report / Join testing</a>
 </p>
 
+<p align="center">
+  <b>QQ discussion group: 1158933825</b><br>
+  <sub>Usage discussion · Crash reports · Bug feedback · Feature requests</sub>
+</p>
+
 > **Current development branch: `codex/prism-ui-rewrite`**
 > The old Compose pages were removed from the production graph. The new presentation layer is rebuilt with Flutter Add-to-App and `prism_ui`.
 > RFCOMM/SPP, model adapters, the foreground connection service and system tile remain native and are exposed through typed snapshots and semantic commands.
@@ -29,6 +34,12 @@ Full introduction, download links, demos, and development logs are available on 
 <https://ct-yx.github.io/fxxkHilife/>
 
 Current branch log: [`DEVELOPMENT_LOG.md`](./DEVELOPMENT_LOG.md) · Legacy history: [`docs/DEVELOPMENT_LOG_LEGACY.md`](./docs/DEVELOPMENT_LOG_LEGACY.md)
+
+## Discussion and feedback
+
+QQ discussion group: **1158933825**
+
+Use the group to discuss usage, submit crash reports, report compatibility issues, and request new features. Include the earbud model, firmware, phone system, and app version when possible.
 
 
 ---

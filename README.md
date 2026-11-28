@@ -16,6 +16,11 @@
   <a href="https://github.com/ct-yx/fxxkHilife/issues">反馈问题 / 参与测试</a>
 </p>
 
+<p align="center">
+  <b>QQ 交流群：1158933825</b><br>
+  <sub>交流使用 · 提交崩溃报告 · 反馈问题 · 提出新功能需求</sub>
+</p>
+
 > **当前开发分支：`codex/prism-ui-rewrite`**
 > 旧 Compose 页面已从生产代码删除，新的界面使用 Flutter Add-to-App + `prism_ui` 完全重写。
 > 连接服务、RFCOMM/SPP 协议和型号适配器保留在原生层，并通过类型化快照与语义命令提供给新 UI。
@@ -29,6 +34,12 @@
 <https://ct-yx.github.io/fxxkHilife/>
 
 当前分支更新记录：[`DEVELOPMENT_LOG.md`](./DEVELOPMENT_LOG.md) · 旧版本历史：[`docs/DEVELOPMENT_LOG_LEGACY.md`](./docs/DEVELOPMENT_LOG_LEGACY.md)
+
+## 交流与反馈
+
+QQ 交流群：**1158933825**
+
+这里用于交流软件使用、提交崩溃报告、反馈兼容性问题，以及提出新功能需求。提交报告时请尽量附上耳机型号、固件版本、手机系统和 App 版本。
 
 
 ---
