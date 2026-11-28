@@ -28,15 +28,18 @@ Full introduction, download links, demos, and development logs are available on 
 
 <https://ct-yx.github.io/fxxkHilife/>
 
+Current branch log: [`DEVELOPMENT_LOG.md`](./DEVELOPMENT_LOG.md) · Legacy history: [`docs/DEVELOPMENT_LOG_LEGACY.md`](./docs/DEVELOPMENT_LOG_LEGACY.md)
+
+
 ---
 
 ## Current development stage
 
 - The Flutter pages, native UI interface and unified `EarbudRuntime` command seam are in place.
-- GitHub Actions passes `flutter pub get`, `flutter analyze` and the UI contract.
-- The toolchain is now aligned with Flutter 3.47: AGP 8.11.1, Gradle 8.14 and Kotlin 2.2.20; a new Actions run must verify both APK variants.
+- GitHub Actions [46161073269](https://github.com/ct-yx/fxxkHilife/actions/runs/46161073269) passes `flutter pub get`, `flutter analyze`, the UI contract, Gradle tests, and both Debug/Release APK builds.
+- The current toolchain is Flutter 3.47.0, AGP 9.1.0, Gradle 9.3.1, and Kotlin 2.4.0. `prism_ui v0.1.3` is vendored with the Flutter 3.47 compatibility imports. Debug APK SHA-256: `64ea52912b9f16ff8399599ff4404c3e1e9a1ba501d21940e78fd0a06529e410`; Release APK SHA-256: `6781a5f300f70b7752dc839606d56a781405b2daf5954cb969ef4f2b2b788ab0`.
 - Startup, scan, connection, read-back and background reconnect still need verification with the new APK.
-- After cloud and device acceptance, `codex/prism-ui-rewrite` will become the GitHub default branch; old branches remain available.
+- `codex/prism-ui-rewrite` is already the GitHub default branch; old branches remain available.
 
 ---
 
@@ -130,6 +133,7 @@ Feedback:
 - Battery, ANC, and gesture capabilities are filtered by model, but the capability table still needs calibration from real devices.
 - EQ Preset now supports state reads, option display, built-in and verified compatibility preset writes, and read-back sync. Custom EQ currently only displays the custom rows and saved state reported by the earbuds; unknown custom payload writes are intentionally not sent.
 - Dual Connect is an MVP: earbud-side dual-connect state is readable/writable, but Android control remains on one stable active SPP session. If a phone Bluetooth stack cannot maintain multiple SPP links reliably, the app degrades to system connection display plus current-device control.
+- The new UI includes the Flutter engine, Dart AOT, and multiple ABI native libraries. The current universal APK is therefore larger than the old native UI; ABI splits or per-ABI releases remain a separate optimization task.
 - This is not an official app and does not guarantee feature parity with the official HiLife / AI Life app.
 
 ---
@@ -139,10 +143,11 @@ Feedback:
 ```bash
 git clone https://github.com/ct-yx/fxxkHilife.git
 cd fxxkHilife
+cd flutter_ui && flutter pub get && cd ..
 ./gradlew :app:assembleDebug
 ```
 
-Release APKs are built and published automatically by GitHub CI.
+Branch and tag builds run on GitHub Actions. Download development builds from Actions artifacts and stable builds from Releases.
 
 ---
 

@@ -1,9 +1,11 @@
 # fxxkHilife 新 UI 与连接 API 重构计划
 
 > 当前分支：`codex/prism-ui-rewrite`
-> 目标分支：`codex/prism-ui-rewrite` 成功验收后设为仓库默认分支
+> GitHub 默认分支：`codex/prism-ui-rewrite`
 > UI 框架：Flutter Add-to-App + 仓库内固定的 `prism_ui v0.1.3`
 > 底层通信：保留现有 RFCOMM/SPP、型号适配器、协议和后台连接服务
+
+当前状态的简明入口：[`UI_REWRITE_STATUS.md`](./UI_REWRITE_STATUS.md)。本计划保留架构约束和后续验收清单，不再重复维护另一份版本摘要。
 
 ## 1. 这次重构解决什么问题
 
@@ -39,11 +41,11 @@ RFCOMM/SPP 协议与型号 Adapter
 | --- | --- | --- |
 | P0 盘点与切分 | [x] | 已确认旧 UI 与连接底层耦合点，保留底层运行时 |
 | P1 删除旧 UI 生产图 | [x] | Compose 页面、主题、基础组件、XML 页面和 AGSL 资源已删除；旧 UI 测试已删除 |
-| P2 原生语义接口 | [x] | `EarbudRuntime`、`RuntimeCommand`、`NativeUiController`、设置/更新接口已建立；仍需云端编译和接口回归 |
+| P2 原生语义接口 | [x] | `EarbudRuntime`、`RuntimeCommand`、`NativeUiController`、设置/更新接口已建立，并已通过云端接口回归 |
 | P3 Flutter prism_ui 页面 | [~] | 首页、扫描、设备控制、手势、听音统计、设置/日志已写入；仍需设备运行验收 |
-| P4 云端构建 | [x] | Actions [46112142881](https://github.com/ct-yx/fxxkHilife/actions/runs/46112142881) 已通过 Flutter 分析、UI contract、Gradle 测试和 Debug/Release APK 构建；artifact SHA-256 已记录在 README |
-| P5 默认分支切换 | [ ] | 等 P6 真机验收后，把 `codex/prism-ui-rewrite` 设为 GitHub 默认分支；当前默认分支仍是 `refactor/v2-alpha` |
-| P6 真机验收 | [ ] | 本机未发现 Android 设备；启动、扫描、连接、断开、后台重连、能力写入和日志导出仍需用 Actions artifact 验证 |
+| P4 云端构建 | [x] | Actions [46161073269](https://github.com/ct-yx/fxxkHilife/actions/runs/46161073269) 对提交 `e446014` 已通过 Flutter 分析、UI contract、Gradle 测试和 Debug/Release APK 构建；产物记录在 [`UI_REWRITE_STATUS.md`](./UI_REWRITE_STATUS.md) |
+| P5 默认分支切换 | [x] | GitHub API 已确认默认分支为 `codex/prism-ui-rewrite`；`refactor/v2-alpha` 保留 |
+| P6 真机验收 | [ ] | 本机未发现 Android 设备；启动、扫描、连接、断开、后台重连、能力写入、底部安全区和日志导出仍需使用 Actions artifact 验证 |
 
 ## 3. 代码职责
 
@@ -135,16 +137,15 @@ fxxkhilife/native_ui_state
 
 真机结论必须写明设备、Android 版本、固件和具体路径；云端构建不能代替这一步。
 
-### P5 默认分支切换
+### P5 默认分支切换（已完成）
 
-只有 P4 云端构建和 P6 真机验收都成功，且没有未提交代码时执行：
+当前默认分支已完成切换，状态核对命令为：
 
 ```bash
-gh api --method PATCH repos/ct-yx/fxxkHilife \
-  -f default_branch=codex/prism-ui-rewrite
+gh repo view --json defaultBranchRef --jq '.defaultBranchRef.name'
 ```
 
-旧的 `refactor/v2-alpha` 分支保留，不删除。
+旧的 `refactor/v2-alpha` 分支保留，不删除。后续代码提交直接进入 `codex/prism-ui-rewrite`。
 
 ## 5. 验证命令
 
@@ -164,4 +165,4 @@ ui-contract
 ./gradlew --no-daemon clean test assembleDebug assembleRelease
 ```
 
-当前证据边界：Actions 46112142881 已在提交 `d4af17a` 上通过 Flutter 分析、UI contract、Gradle 测试并产出 Debug/Release APK；这证明云端构建链路和静态门禁通过，不证明真实 Android 设备上的 UI、蓝牙连接或后台重连已验收。本机当前没有可用 `adb` 设备。
+当前证据边界：Actions [46161073269](https://github.com/ct-yx/fxxkHilife/actions/runs/46161073269) 已在提交 `e446014` 上通过 Flutter 分析、UI contract、Gradle 测试并产出 Debug/Release APK；这证明云端构建链路和静态门禁通过，不证明真实 Android 设备上的首帧布局、底部空白、蓝牙连接、后台重连或无障碍体验已验收。本机当前没有可用 `adb` 设备。

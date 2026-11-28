@@ -82,7 +82,7 @@ def main() -> int:
     s = replace_regex(s, r"version_name=[\d.]+", f"version_name={version}")
     s = replace_regex(s, r"\| `README\.md` \| v[\d.]+ \|", f"| `README.md` | {tag} |")
     s = replace_regex(s, r"\| `README_EN\.md` \| v[\d.]+ \|", f"| `README_EN.md` | {tag} |")
-    s = replace_regex(s, r"\| `DEVELOPMENT_LOG\.md` \| v[\d.]+ \(末尾\) \|", f"| `DEVELOPMENT_LOG.md` | {tag} (末尾) |")
+    s = replace_regex(s, r"\| `DEVELOPMENT_LOG\.md` \| [^|]+ \|", f"| `DEVELOPMENT_LOG.md` | {tag}-ui（当前 UI 重构日志） |")
     row = f"| {tag} | {code} | {today} | {summary} |\n"
     history_has_tag = any(line.startswith(f"| {tag} |") for line in s.splitlines())
     if not history_has_tag:

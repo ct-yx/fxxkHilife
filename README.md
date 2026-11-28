@@ -28,15 +28,18 @@
 
 <https://ct-yx.github.io/fxxkHilife/>
 
+当前分支更新记录：[`DEVELOPMENT_LOG.md`](./DEVELOPMENT_LOG.md) · 旧版本历史：[`docs/DEVELOPMENT_LOG_LEGACY.md`](./docs/DEVELOPMENT_LOG_LEGACY.md)
+
+
 ---
 
 ## 当前开发阶段
 
 - Flutter 页面、原生 UI 接口和统一 `EarbudRuntime` 命令入口已建立。
-- GitHub Actions [46112142881](https://github.com/ct-yx/fxxkHilife/actions/runs/46112142881) 已通过 `flutter pub get`、`flutter analyze`、UI contract、Gradle 测试和 Debug/Release APK 构建。
-- 当前工具链对齐 Flutter 3.47.0 官方模板：AGP 9.1.0、Gradle 9.3.1、Kotlin 2.4.0；`prism_ui v0.1.3` 已固定到仓库内并补齐 Flutter 3.47 导入。Debug APK SHA-256 为 `783da981c083b0b85fe31785aaec4938b9ccf11d2fd5d4333f409a66a2f1d3d0`，Release APK SHA-256 为 `8995d233972714d27b0e85561f4eec22ccfad290597083967be5c984549b6526`。
+- GitHub Actions [46161073269](https://github.com/ct-yx/fxxkHilife/actions/runs/46161073269) 已通过 `flutter pub get`、`flutter analyze`、UI contract、Gradle 测试和 Debug/Release APK 构建。
+- 当前工具链为 Flutter 3.47.0、AGP 9.1.0、Gradle 9.3.1、Kotlin 2.4.0；`prism_ui v0.1.3` 已固定到仓库内并补齐 Flutter 3.47 导入。Debug APK SHA-256 为 `64ea52912b9f16ff8399599ff4404c3e1e9a1ba501d21940e78fd0a06529e410`，Release APK SHA-256 为 `6781a5f300f70b7752dc839606d56a781405b2daf5954cb969ef4f2b2b788ab0`。
 - 真机启动、扫描、连接、设置读回和后台重连仍需用 Actions artifact 在 Android 设备上验收；当前本机没有连接设备。
-- 云端构建和真机验收完成后，`codex/prism-ui-rewrite` 将设为 GitHub 默认分支；旧分支保留。
+- GitHub 默认分支已经切换为 `codex/prism-ui-rewrite`；旧分支保留。
 
 ---
 
@@ -130,6 +133,7 @@ fxxkHilife 是一个第三方、开源、离线的耳机控制面板，目标是
 - 电池、ANC、手势等能力会按型号过滤，但能力表仍需要更多真实设备校准。
 - EQ Preset 已支持状态读取、选项展示、内置/已验证兼容预设写入和回读同步；Custom EQ 目前只展示耳机回报的自定义频段和保存状态，不写入未知自定义 payload。
 - 双设备连接为 MVP：耳机侧双连状态可读写，但 Android 控制通道仍以单 active SPP session 为稳定路径；如手机蓝牙栈不允许同时稳定维护多个 SPP，应用会降级为系统连接状态展示 + 当前设备控制。
+- 新 UI 使用 Flutter Engine、Dart AOT 和多 ABI 原生库；当前单 APK 体积会明显高于旧原生 UI，ABI 分包或按 ABI 发布仍是独立优化任务。
 - 本项目不是官方 App，不保证覆盖官方 App 的所有功能。
 
 ---
@@ -139,10 +143,11 @@ fxxkHilife 是一个第三方、开源、离线的耳机控制面板，目标是
 ```bash
 git clone https://github.com/ct-yx/fxxkHilife.git
 cd fxxkHilife
+cd flutter_ui && flutter pub get && cd ..
 ./gradlew :app:assembleDebug
 ```
 
-Release APK 由 GitHub CI 自动构建发布。
+分支和标签构建由 GitHub Actions 执行；开发构建从 Actions artifact 获取，正式版本从 Releases 获取。
 
 ---
 

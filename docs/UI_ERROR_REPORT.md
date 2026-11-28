@@ -5,10 +5,10 @@
 - 报告日期：2026-08-16
 - 影响范围：历史第三方渲染路线、列表滚动性能、设备详情页导航
 - 原始状态：报告创建时已确认根因，尚未修复（历史快照）
-- 当前状态：v4.5.0 / 102 已从生产图移除第三方玻璃依赖、effect/source、玻璃配置和显示模式；当前 UI 只保留标准 Material 3
+- 当前状态：v4.5.0 / 102 的旧 Android UI 已从生产图移除；当前生产 UI 是 Flutter `prism_ui`，底部安全区、页面错位和耳机图标修复状态见 [`UI_REWRITE_STATUS.md`](./UI_REWRITE_STATUS.md)
 - 证据边界：本报告基于当前源码审查；未将构建通过、静态检查或蓝牙连接状态当作 UI 运行成功证据
 
-> **当前生产结论（v4.5.0 / 102）**：本报告中关于 Haze、Liquid、Frosted、source/effect 数量和玻璃视觉验收的内容均为历史记录，不再是当前生产方案或测试门。UI-ERR-001 的处理方式是删除问题渲染路线并统一到标准 Material 3；UI-ERR-002 只保留普通 Material 3 列表滚动基线；UI-ERR-003 的导航会话问题仍需单独验证。
+> **历史结论（v4.5.0 / 102）**：本报告中关于 Haze、Liquid、Frosted、source/effect 数量和玻璃视觉验收的内容均为历史记录，不再是当前生产方案或测试门。当前 UI 重写不沿用这些 Android UI 路线；新的 Flutter 页面和设备验收以 [`UI_REWRITE_STATUS.md`](./UI_REWRITE_STATUS.md) 为准。
 
 ## 历史修复回灌（2026-08-15，v4.4.0 / 99；不再作为当前方案）
 
@@ -275,8 +275,8 @@ onDeviceClick = { address -> viewModel.autoConnectSaved(address) }
 3. 使用稳定 key、窄状态订阅和普通 Material 3 卡片验证列表滚动基线。
 4. 每一步分别运行构建、JVM/静态检查、截图矩阵和真实滚动/导航交互验证。
 
-## 当前结论
+## 历史结论（旧 Android UI）
 
 `v4.5.0 / 102` 已将生产 surface 收敛为标准 Material 3 `Card`/`Surface`：没有第三方依赖、背景采样、模糊、折射、effect/source 或玻璃模式设置；壁纸只作为普通背景图片。稳定 key、生命周期感知收集、Home 地址刷新和 `address + attemptId` 导航边界继续保留。
 
-当前只等待 `UI_MATERIAL3_BASELINE`、`UI_NAVIGATION_SESSION`、设置持久化、更新流程和无障碍的截图/运行交互证据。返回报告前，不把 UI-0 至 UI-5 提前标记为完全关闭，也不重复蓝牙 A-F/36/100 项矩阵。
+以上只描述旧 Android UI 的历史验收边界。当前 Flutter UI 的云端构建、底部安全区、页面错位、耳机图标和真实设备待验收项目见 [`UI_REWRITE_STATUS.md`](./UI_REWRITE_STATUS.md)；不重复蓝牙 A-F/36/100 项矩阵。

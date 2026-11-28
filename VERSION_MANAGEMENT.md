@@ -4,7 +4,7 @@
 
 ## 当前版本
 - **当前正式发布：v4.6.0** (versionCode=103, 2026-08-18；标准 Material 3 UI、普通壁纸背景和深色模式亮度处理已发布)
-- **当前开发测试：v4.7.3** (versionCode=107, 2026-08-27；修复壁纸硬件位图与软件 Canvas 冲突，默认标签 `UI_GLASS_BITMAP_FIX_V1`，等待启动和壁纸显示定向实机验收)
+- **当前开发测试：v4.7.3** (versionCode=107；`codex/prism-ui-rewrite` 的 Flutter `prism_ui` UI 重写构建，默认标签 `UI_GLASS_BITMAP_FIX_V1`；云端构建已通过，真机 UI/连接验收未完成)
 - **上一公开版本：v4.3.10** (versionCode=98, 2026-08-14；BT 重构后的首个大版本，BT-0 至 BT-4 已完成，BT-4 定向实机门已通过)
 
 ## v4.3.10 发布基线
@@ -12,21 +12,21 @@
 - 发布定位：BT 重构后的首个公开大版本；UI 全量重构不包含在本版本内。
 - 发布触发：推送与应用版本一致的 `v4.3.10` 标签，由 CI 负责重新执行自动化检查、构建 APK 和更新 Release 资产。
 - 实机门：`BT4_STATE_CONTRACT_5`，5/5 PASS；只覆盖 HUAWEI FreeBuds 6i / Android API 36 / 固件 `HarmonyOS 6.0.0.292(F001H003C00)` 及该 profile。
-- 当前开发方向：v4.7.3 先验证软件位图壁纸能稳定显示、闪退后可启动并导出诊断，再进行 API 33+ Light Field AGSL 玻璃、API 32 MD3 fallback、截图、触摸受光、滚动、无障碍和展开交互定向验收；不重复 BT 全量矩阵。
+- 当前开发方向：以 Flutter `prism_ui` 为唯一生产 UI，先完成底部安全区、页面错位、耳机图标和真实设备路径验收，再处理 Flutter 通用 APK 的 ABI 分包/包体优化；不重复 BT 全量矩阵。
 
 ## 文档同步记录
 
 应用版本不因文档合并、历史归档或格式修复而增加：
 
 - 2026-08-10：`ARCHITECTURE_TODO.md` 的原始架构正文归档至 `docs/REFACTOR_PLAN_UI_AND_BLUETOOTH.md` 附录 A；当前版本仍为 v4.3.6（versionCode=94）。
-- 当前阶段状态和实机测试门仍以 `docs/REFACTOR_PLAN_UI_AND_BLUETOOTH.md` 为准，详细变更证据记录在 `DEVELOPMENT_LOG.md`。
+- 当前阶段状态和实机测试门仍以 `docs/REFACTOR_PLAN_UI_AND_BLUETOOTH.md` 为准，当前分支变更证据记录在 `DEVELOPMENT_LOG.md`，旧版本记录在 `docs/DEVELOPMENT_LOG_LEGACY.md`。
 - 2026-08-14：BT-3 实机报告已回灌并收口；BT-4 通用状态/能力契约完成代码收紧和 JVM 验证，等待 `BT4_STATE_CONTRACT_5` 实机门，应用版本仍为 v4.3.6（versionCode=94）。
 - 2026-08-14：发布 v4.3.7（versionCode=95）BT-4 定向测试包；默认 Debug profile 为 `BT4_STATE_CONTRACT_5`，实机报告返回前不关闭 BT-4 阶段。
 - 2026-08-14：发布 v4.3.8（versionCode=96）BT-4 状态契约 follow-up 包；收紧并发投影、能力域和报告 PASS 校验，实机报告返回前不关闭 BT-4 阶段。
 - 2026-08-14：发布 v4.3.9（versionCode=97）BT-0 协议固定样本 follow-up 包；修正 5A 双字节长度、完整帧边界、参数边界和可选 CRC 校验，BT-4 仍等待同一 Debug 包的 5 轮实机报告。
 - 2026-08-14：发布 v4.3.10（versionCode=98）BT 连接收尾与状态契约竞态 follow-up 包；修复状态映射串行化、断开前统计 flush、失败 session 清理、Manager command 串行边界、Handler 去重和共享 Adapter Registry，BT-4 重新等待该 Debug 包的 5 轮实机报告。
 - 2026-08-14：v4.3.10 / 98 最终本地 CI 通过；Debug/Release 各 94 个 JVM 单元测试、`diff-check`、Debug/Release 构建均通过。Debug APK SHA-256=`d36085bc37a271d99aa5d0575d9af36be63e93b8eec69af134d562740c72bfec`，Release APK SHA-256=`501df2aa286c19141407c83e926ade357f1b1f55ff5706b6851b19d54de78e54`；随后由 `BT4_STATE_CONTRACT_5` 5 轮实机报告完成回灌。
-- 2026-08-14：`/Users/chenhong/Downloads/fxxkHilife_hardware_regression_1786696542049.txt` 回灌并通过 `BT4_STATE_CONTRACT_5`：5/5、`expectedOperations=5`、`completedOperations=5`、`reportValid=true`、`overall=PASS`；BT-0 至 BT-4 蓝牙重构收口，应用版本仍为 v4.3.10 / versionCode 98，UI-0 暂不启动。
+- 2026-08-14：`硬件回归报告（BT4_STATE_CONTRACT_5）` 回灌并通过 `BT4_STATE_CONTRACT_5`：5/5、`expectedOperations=5`、`completedOperations=5`、`reportValid=true`、`overall=PASS`；BT-0 至 BT-4 蓝牙重构收口，应用版本仍为 v4.3.10 / versionCode 98，UI-0 暂不启动。
 - 2026-08-14：将 `v4.3.10 / 98` 标记为 BT 重构首个公开 Release 基线；后续 UI 文档与页面改动不回写为 BT 功能完成，也不复用 BT-4 实机报告作为 UI 验收证据。
 
 ## 版本号位置
@@ -37,7 +37,9 @@
 | `app/src/main/res/values/strings.xml` | version_name=4.7.3 |
 | `README.md` | v4.7.3 |
 | `README_EN.md` | v4.7.3 |
-| `DEVELOPMENT_LOG.md` | v4.7.3 (末尾) |
+| `DEVELOPMENT_LOG.md` | v4.7.3-ui（当前 UI 重构日志） |
+| `docs/DEVELOPMENT_LOG_LEGACY.md` | 旧版本和旧 UI 归档 |
+| `docs/update.json` | v4.6.0 / versionCode=103（当前公开稳定包） |
 
 ## 一键版本更新脚本
 
@@ -61,8 +63,8 @@ python3 scripts/bump_version.py <versionName> <versionCode> "修复说明"
 
 | 版本 | Code | 日期 | 主要变更 |
 |------|------|------|---------|
-| v4.7.2 | 106 | 2026-08-27 | 壁纸/AGSL 崩溃恢复安全模式与诊断导出保护 |
 | v4.7.3 | 107 | 2026-08-27 | 修复壁纸硬件位图在软件 Canvas 下崩溃，统一软件位图绘制路径 |
+| v4.7.2 | 106 | 2026-08-27 | 壁纸/AGSL 崩溃恢复安全模式与诊断导出保护 |
 | v4.7.1 | 105 | 2026-08-26 | UI Light Field V2 glass material, adaptive transparency and floating top bar |
 | v4.7.0 | 104 | 2026-08-22 | 自研 AGSL 壁纸柔光玻璃与卡片视觉重构 |
 | v4.6.0 | 103 | 2026-08-18 | 发布标准 Material 3 UI 与深色模式壁纸亮度优化 |

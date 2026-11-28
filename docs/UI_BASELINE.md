@@ -8,6 +8,8 @@
 >
 > 旧第三方玻璃调用、配置和显示模式只在历史开发日志中保留，不属于当前 production graph。
 
+> **当前文档状态（2026-11-29）**：本文正文冻结为旧 Android UI 的迁移资料。当前生产 UI 是 Flutter `prism_ui`，当前阶段、真实设备验收门和云端产物以 [`UI_REWRITE_STATUS.md`](./UI_REWRITE_STATUS.md) 为准；本文中的 `HomeScreen`、`AppNavHost`、`SurfaceRenderer` 和旧资源路径不是当前实现入口。
+
 ## 1. 静态规模与路由
 
 当前 `app/src/main/java/com/freebuds/controller/ui` 有 14 个 Kotlin 文件、约 183 KB、4325 行。生产路由由 `AppNavHost` 维护：

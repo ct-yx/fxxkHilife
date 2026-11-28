@@ -1,6 +1,6 @@
 # SAMPLE 液态玻璃实现逆向分析报告
 
-> 文档性质：历史研究记录。v4.5.0 不采用该实现，也不在生产代码中保留第三方玻璃渲染依赖、effect/source 或相关配置；本报告只用于保留此前的分析证据。
+> 文档性质：历史研究记录。当前 Flutter `prism_ui` 生产 UI 不采用该 Android Compose/玻璃实现，也不保留第三方玻璃渲染依赖、effect/source 或相关配置；本报告只用于保留此前的分析证据。当前 UI 状态见 [`UI_REWRITE_STATUS.md`](./UI_REWRITE_STATUS.md)。
 
 > 本报告记录对用户提供的 `SAMPLE` 进行的只读静态分析。报告只保存分析结论、关键符号和可复现的证据位置，不把样本、DEX dump 或临时反编译目录加入仓库。
 
@@ -32,7 +32,7 @@ SAMPLE 不是只通过一个玻璃 Modifier 完成效果，而是把两层能力
 本轮使用的只读工具和命令：
 
 ```sh
-export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-21.jre/Contents/Home
+# 使用 JDK 21 运行以下只读工具命令；不要把本地 JDK 路径写入文档。
 
 aapt dump badging SAMPLE
 apkanalyzer dex packages --defined-only SAMPLE

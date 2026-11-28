@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "versionName": "4.3.10",
-  "versionCode": 98,
-  "releaseUrl": "https://github.com/ct-yx/fxxkHilife/releases/tag/v4.3.10",
-  "apkUrl": "https://github.com/ct-yx/fxxkHilife/releases/download/v4.3.10/fxxkHilife-v4.3.10-98.apk",
-  "sha256": "8189ae90d8c6c26f01c275ca0e7fb1638a9ce2d565ac9b442829ee89275b1334",
-  "publishedAt": "2026-08-14T12:22:11Z",
+  "versionName": "4.6.0",
+  "versionCode": 103,
+  "releaseUrl": "https://github.com/ct-yx/fxxkHilife/releases/tag/v4.6.0",
+  "apkUrl": "https://github.com/ct-yx/fxxkHilife/releases/download/v4.6.0/fxxkHilife-UI_MATERIAL3_BASELINE-v4.6.0-103.apk",
+  "sha256": "eb82b8ef5a0d700087d0d60b3a87b4c26bf6cda8503488eb489bbf917c00ba1f",
+  "publishedAt": "2026-08-18T11:18:10Z",
   "minSdk": 26,
-  "notesUrl": "https://github.com/ct-yx/fxxkHilife/releases/tag/v4.3.10",
-  "notes": "BT 重构后的首个公开大版本。"
+  "notesUrl": "https://github.com/ct-yx/fxxkHilife/releases/tag/v4.6.0",
+  "notes": "当前稳定公开版本；开发分支正在进行 Flutter prism_ui UI 重写和真机验收。"
 }
