@@ -44,7 +44,7 @@ EarbudConnectionManager / RFCOMM-SPP / 型号适配器
 
 ## 云端构建证据
 
-品牌升级分支最新构建：Run [`46231064738`](https://github.com/ct-yx/fxxkHilife/actions/runs/46231064738)，提交 `e367e11`，Flutter 分析、UI contract、Gradle 测试和 Debug/Release APK 全部成功。产物名称为：
+品牌升级分支最新构建：Run [`46231845323`](https://github.com/ct-yx/fxxkHilife/actions/runs/46231845323)，提交 `ee440ce`，Flutter 分析、UI contract、Gradle 测试和 Debug/Release APK 全部成功。产物名称为：
 
 ```text
 NexAudio-UI_GLASS_BITMAP_FIX_V1-v4.7.3-107
