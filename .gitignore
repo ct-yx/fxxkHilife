@@ -3,6 +3,11 @@
 .gradle/
 third_party/
 
+# Local macOS and profiling output.
+.DS_Store
+*.profraw
+对话历史记录.md
+
 # The upstream OpenFreebuds source snapshot is intentionally versioned under reference/.
 # Keep only local generated/cache content out of that snapshot.
 reference/openfreebuds/**/__pycache__/

@@ -44,13 +44,15 @@ EarbudConnectionManager / RFCOMM-SPP / 型号适配器
 
 ## 云端构建证据
 
-品牌升级分支最新构建：Run [`46232781235`](https://github.com/ct-yx/fxxkHilife/actions/runs/46232781235)，提交 `569f0e5`，Flutter 分析、UI contract、Gradle 测试和 Debug/Release APK 全部成功。产物名称为：
+品牌升级分支最新构建：Run [`46233216278`](https://github.com/ct-yx/fxxkHilife/actions/runs/46233216278)，提交 `9315c3e`，Flutter 分析、UI contract、Gradle 测试和 Debug/Release APK 全部成功。产物名称为：
 
 ```text
 NexAudio-UI_GLASS_BITMAP_FIX_V1-v4.7.3-107
 NexAudio-debug-UI_GLASS_BITMAP_FIX_V1-v4.7.3-107
 automated-test-report-UI_GLASS_BITMAP_FIX_V1-v4.7.3-107
 ```
+
+Run 46233216278 的 Release APK 为 22,443,055 bytes，Debug APK 为 67,452,210 bytes。当前构建没有新增 Flutter 运行时依赖；包体主要来自 Flutter Engine、Dart AOT 和多 ABI 原生库。
 
 以下是重构起点提交的历史构建证据，保留用于对照：
 

@@ -41,7 +41,7 @@ class _NexAudioAppState extends State<NexAudioApp> {
 
   static final _lightTheme = ThemeData(
     colorScheme: ColorScheme.fromSeed(
-      seedColor: const Color(0xFF0A84FF),
+      seedColor: brandAccentLight,
       brightness: Brightness.light,
       style: ColorStyle.vivid,
     ),
@@ -49,7 +49,7 @@ class _NexAudioAppState extends State<NexAudioApp> {
 
   static final _darkTheme = ThemeData(
     colorScheme: ColorScheme.fromSeed(
-      seedColor: const Color(0xFF64B5FF),
+      seedColor: brandAccentDark,
       brightness: Brightness.dark,
       style: ColorStyle.tinted,
     ),
