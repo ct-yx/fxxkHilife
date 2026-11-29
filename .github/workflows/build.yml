@@ -2,11 +2,11 @@ name: NexAudio Build & Release
 
 on:
   push:
-    branches: [ "main", "refactor/v2-alpha", "codex/prism-ui-rewrite" ]
+    branches: [ "main", "refactor/v2-alpha", "codex/prism-ui-rewrite", "codex/nexaudio-rebrand" ]
     tags:
       - "v*"
   pull_request:
-    branches: [ "main", "refactor/v2-alpha", "codex/prism-ui-rewrite" ]
+    branches: [ "main", "refactor/v2-alpha", "codex/prism-ui-rewrite", "codex/nexaudio-rebrand" ]
   workflow_dispatch:
     inputs:
       build_label:
