@@ -13,7 +13,7 @@
 - 网站改为内容优先的深色中性视觉，使用单一暖橙强调色、统一 favicon 和响应式布局；旧仓库 slug 继续作为兼容地址。
 - 法律与隐私文档、英文文档、README 和当前状态入口同步到多厂商耳机定位；历史日志和第三方研究快照保留原始事实。
 - 本轮没有新增 Flutter 依赖或引入额外运行时库。APK 包体是否变化以本分支 GitHub Actions 产物为准，不能用文档或图标源稿大小推断最终包体。
-- GitHub Actions [46231845323](https://github.com/ct-yx/fxxkHilife/actions/runs/46231845323) 已通过 `flutter pub get`、`flutter analyze`、UI contract、Gradle 测试以及 Debug/Release APK 构建；产物前缀为 `NexAudio-`，并已将本分支设为 GitHub 默认分支。
+- GitHub Actions [46232389144](https://github.com/ct-yx/fxxkHilife/actions/runs/46232389144) 已通过 `flutter pub get`、`flutter analyze`、UI contract、Gradle 测试以及 Debug/Release APK 构建；产物前缀为 `NexAudio-`，并已将本分支设为 GitHub 默认分支。
 
 ## v4.7.3-ui.2 (2026-11-29)
 

@@ -48,7 +48,7 @@ Use the group to discuss usage, submit crash reports, report compatibility issue
 
 - The Flutter pages, native UI interface and unified `EarbudRuntime` command seam are in place.
 - GitHub Actions [46161073269](https://github.com/ct-yx/fxxkHilife/actions/runs/46161073269) passes `flutter pub get`, `flutter analyze`, the UI contract, Gradle tests, and both Debug/Release APK builds.
-- The branding branch build [46231845323](https://github.com/ct-yx/fxxkHilife/actions/runs/46231845323) also passed; Debug and Release artifacts use the `NexAudio-` prefix.
+- The branding branch build [46232389144](https://github.com/ct-yx/fxxkHilife/actions/runs/46232389144) also passed; Debug and Release artifacts use the `NexAudio-` prefix.
 - The current toolchain is Flutter 3.47.0, AGP 9.1.0, Gradle 9.3.1, and Kotlin 2.4.0. `prism_ui v0.1.3` is vendored with the Flutter 3.47 compatibility imports. Debug APK SHA-256: `64ea52912b9f16ff8399599ff4404c3e1e9a1ba501d21940e78fd0a06529e410`; Release APK SHA-256: `6781a5f300f70b7752dc839606d56a781405b2daf5954cb969ef4f2b2b788ab0`.
 - Startup, scan, connection, read-back and background reconnect still need verification with the new APK.
 - `codex/nexaudio-rebrand` is now the GitHub default branch; old branches remain available.
