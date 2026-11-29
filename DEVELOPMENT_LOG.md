@@ -13,12 +13,13 @@
 - 网站改为内容优先的深色中性视觉，使用单一暖橙强调色、统一 favicon 和响应式布局；旧仓库 slug 继续作为兼容地址。
 - 法律与隐私文档、英文文档、README 和当前状态入口同步到多厂商耳机定位；历史日志和第三方研究快照保留原始事实。
 - 本轮没有新增 Flutter 依赖或引入额外运行时库。APK 包体是否变化以本分支 GitHub Actions 产物为准，不能用文档或图标源稿大小推断最终包体。
+- GitHub Actions [46231064738](https://github.com/ct-yx/fxxkHilife/actions/runs/46231064738) 已通过 `flutter pub get`、`flutter analyze`、UI contract、Gradle 测试以及 Debug/Release APK 构建；产物前缀为 `NexAudio-`，并已将本分支设为 GitHub 默认分支。
 
 ## v4.7.3-ui.2 (2026-11-29)
 
 ### Flutter prism_ui UI 收口与云端验收
 
-- `codex/nexaudio-rebrand` 将在品牌升级验证完成后成为 GitHub 默认分支；旧的 `refactor/v2-alpha` 分支保留。
+- `codex/nexaudio-rebrand` 已在云端构建通过后成为 GitHub 默认分支；旧的 `refactor/v2-alpha` 分支保留。
 - 修复 `SectionHeader` 的 Flutter 语法错误，提交 `e446014` 已推送。
 - 修复所有页面底部大块空白的布局链路：`PrismScaffold` 将 `NavigationBar.height` 传入 `footInset`，`PageScroll` 使用 prism_ui 的 `contentTopPadding` 和 `bottomInset`，不再把顶部安全区当作底部导航栏高度。
 - 新增统一 `EarbudIcon` 自绘图标，首页、设备页、扫描页、保存设备列表和设置页共用双耳机/充电盒图形。

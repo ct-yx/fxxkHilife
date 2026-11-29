@@ -41,7 +41,7 @@
 [x] 主图标覆盖网站、Android 和文档图标；社交封面待单独更新
 [x] README、法律、第三方声明和当前日志不再把旧名当作当前产品名
 [x] CI 配置的新产物使用 NexAudio 前缀
-[ ] 旧包名仍能通过本分支云端构建（待 Actions）；更新 URL 未被提前改成不存在的新地址
+[x] 旧包名通过本分支云端构建；更新 URL 未被提前改成不存在的新地址
 [x] 旧名残留只存在于兼容 URL、通道标识、迁移配置、历史日志或第三方说明
-[ ] GitHub Actions 通过本分支 Flutter、静态契约、Gradle 测试和 APK 构建
+[x] GitHub Actions 通过本分支 Flutter、静态契约、Gradle 测试和 APK 构建
 ```

@@ -2,7 +2,7 @@
 
 > 更新时间：2026-11-29
 > 当前分支：`codex/nexaudio-rebrand`
-> 目标 GitHub 默认分支：`codex/nexaudio-rebrand`
+> GitHub 默认分支：`codex/nexaudio-rebrand`
 
 这是当前 UI 重写的唯一状态入口。旧 Compose、玻璃渲染和壁纸路线只在
 [`DEVELOPMENT_LOG_LEGACY.md`](./DEVELOPMENT_LOG_LEGACY.md)、[`docs/UI_BASELINE.md`](./UI_BASELINE.md)
@@ -40,9 +40,19 @@ EarbudConnectionManager / RFCOMM-SPP / 型号适配器
 | 上游新型号能力迁移 | FreeBuds 3、HONOR Earbuds S2、FreeBuds Pro 5、FreeClip 2 已进入原生能力表；仍待各型号 Android 实测 |
 | 底部空白布局修复 | `PrismScaffold.footInset` 使用导航栏高度；`PageScroll` 使用 `contentTopPadding` 和 `bottomInset` |
 | 耳机图标回归 | `flutter_ui/lib/src/widgets/ui.dart` 的 `EarbudIcon` 统一绘制双耳机和充电盒 |
-| 默认分支切换 | 品牌升级验证完成后将切换为 `codex/nexaudio-rebrand` |
+| 默认分支切换 | `gh repo view` 已确认默认分支为 `codex/nexaudio-rebrand` |
 
 ## 云端构建证据
+
+品牌升级分支最新构建：Run [`46231064738`](https://github.com/ct-yx/fxxkHilife/actions/runs/46231064738)，提交 `e367e11`，Flutter 分析、UI contract、Gradle 测试和 Debug/Release APK 全部成功。产物名称为：
+
+```text
+NexAudio-UI_GLASS_BITMAP_FIX_V1-v4.7.3-107
+NexAudio-debug-UI_GLASS_BITMAP_FIX_V1-v4.7.3-107
+automated-test-report-UI_GLASS_BITMAP_FIX_V1-v4.7.3-107
+```
+
+以下是重构起点提交的历史构建证据，保留用于对照：
 
 Run [`46161073269`](https://github.com/ct-yx/fxxkHilife/actions/runs/46161073269)
 对应提交 [`e446014`](https://github.com/ct-yx/fxxkHilife/commit/e446014e690b43b4d5dfe2f025ee1026c06a7ab3)，以下步骤均通过：

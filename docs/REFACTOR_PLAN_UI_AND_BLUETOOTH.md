@@ -43,8 +43,8 @@ RFCOMM/SPP 协议与型号 Adapter
 | P1 删除旧 UI 生产图 | [x] | Compose 页面、主题、基础组件、XML 页面和 AGSL 资源已删除；旧 UI 测试已删除 |
 | P2 原生语义接口 | [x] | `EarbudRuntime`、`RuntimeCommand`、`NativeUiController`、设置/更新接口已建立，并已通过云端接口回归 |
 | P3 Flutter prism_ui 页面 | [~] | 首页、扫描、设备控制、手势、听音统计、设置/日志已写入；仍需设备运行验收 |
-| P4 云端构建 | [x] | Actions [46161073269](https://github.com/ct-yx/fxxkHilife/actions/runs/46161073269) 对提交 `e446014` 已通过 Flutter 分析、UI contract、Gradle 测试和 Debug/Release APK 构建；产物记录在 [`UI_REWRITE_STATUS.md`](./UI_REWRITE_STATUS.md) |
-| P5 默认分支切换 | [~] | 品牌升级分支完成云端构建并推送后，将把 GitHub 默认分支切换为 `codex/nexaudio-rebrand`；`refactor/v2-alpha` 保留 |
+| P4 云端构建 | [x] | Actions [46231064738](https://github.com/ct-yx/fxxkHilife/actions/runs/46231064738) 对品牌升级提交 `e367e11` 已通过 Flutter 分析、UI contract、Gradle 测试和 Debug/Release APK 构建；历史证据记录在 [`UI_REWRITE_STATUS.md`](./UI_REWRITE_STATUS.md) |
+| P5 默认分支切换 | [x] | GitHub API 已确认默认分支为 `codex/nexaudio-rebrand`；`refactor/v2-alpha` 保留 |
 | P6 真机验收 | [ ] | 本机未发现 Android 设备；启动、扫描、连接、断开、后台重连、能力写入、底部安全区和日志导出仍需使用 Actions artifact 验证 |
 
 ## 3. 代码职责
@@ -150,9 +150,9 @@ voiceBoostMode           = 人声增强
 
 真机结论必须写明设备、Android 版本、固件和具体路径；云端构建不能代替这一步。
 
-### P5 默认分支切换（待品牌升级验证）
+### P5 默认分支切换（已完成）
 
-品牌升级分支完成推送和云端构建后，使用以下命令核对并切换默认分支：
+品牌升级分支完成推送和云端构建后，已使用以下命令核对默认分支：
 
 ```bash
 gh repo view --json defaultBranchRef --jq '.defaultBranchRef.name'
