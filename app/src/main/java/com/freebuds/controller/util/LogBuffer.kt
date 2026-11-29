@@ -3,6 +3,7 @@ package com.freebuds.controller.util
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import com.freebuds.controller.brand.BrandIdentity
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -170,7 +171,7 @@ object LogBuffer {
         val entries = getSnapshot()
         val metadataSnapshot = synchronized(logLock) { metadata.toMap() }
         return buildString {
-            appendLine("fxxkHilife diagnostic report")
+            appendLine("${BrandIdentity.DISPLAY_NAME} diagnostic report")
             appendLine("format=2")
             appendLine("exportedAt=${timestampFormatter.format(Instant.now())}")
             appendLine("sessionStartedAt=${timestampFormatter.format(Instant.ofEpochMilli(sessionStartedAt))}")

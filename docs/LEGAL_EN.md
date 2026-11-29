@@ -1,12 +1,12 @@
-# fxxkHilife Legal, Privacy, and Use Boundaries
+# NexAudio Legal, Privacy, and Use Boundaries
 
 **Version 1.0 · Effective date: 2026-11-29**
 
-This document describes the use boundaries, privacy practices, and liability terms for fxxkHilife (the “Project”). It is not legal advice for any particular facts. Mandatory law in your jurisdiction prevails over any conflicting term. By downloading, installing, running, modifying, redistributing, or submitting material to the Project, you agree to follow this document, the Project license, and applicable third-party licenses to the extent permitted by law.
+This document describes the use boundaries, privacy practices, and liability terms for NexAudio (the “Project”). It is not legal advice for any particular facts. Mandatory law in your jurisdiction prevails over any conflicting term. By downloading, installing, running, modifying, redistributing, or submitting material to the Project, you agree to follow this document, the Project license, and applicable third-party licenses to the extent permitted by law.
 
 ## 1. Project identity
 
-fxxkHilife is a community-maintained third-party Android controller intended to research and implement interoperability with selected HUAWEI FreeBuds and HONOR Earbuds devices. The Project is not affiliated with, authorized, sponsored, endorsed, or supported by HUAWEI, HONOR, Huawei Device, Honor Device, OpenFreebuds, or any related manufacturer.
+NexAudio is a community-maintained third-party Android multi-vendor controller intended to research and implement interoperability with selected HUAWEI FreeBuds and HONOR Earbuds devices. The Project is not affiliated with, authorized, sponsored, endorsed, or supported by HUAWEI, HONOR, Huawei Device, Honor Device, OpenFreebuds, or any related manufacturer.
 
 “HUAWEI,” “FreeBuds,” “HONOR,” “Earbuds,” and other product, company, and service names belong to their respective owners. The Project uses those names only to identify compatibility targets and grants no trademark, brand, firmware, design, or vendor-service rights.
 

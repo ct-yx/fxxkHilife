@@ -1,7 +1,7 @@
-# fxxkHilife 新 UI 与连接 API 重构计划
+# NexAudio 新 UI 与连接 API 重构计划
 
-> 当前分支：`codex/prism-ui-rewrite`
-> GitHub 默认分支：`codex/prism-ui-rewrite`
+> 当前分支：`codex/nexaudio-rebrand`
+> 目标 GitHub 默认分支：`codex/nexaudio-rebrand`
 > UI 框架：Flutter Add-to-App + 仓库内固定的 `prism_ui v0.1.3`
 > 底层通信：保留现有 RFCOMM/SPP、型号适配器、协议和后台连接服务
 
@@ -44,7 +44,7 @@ RFCOMM/SPP 协议与型号 Adapter
 | P2 原生语义接口 | [x] | `EarbudRuntime`、`RuntimeCommand`、`NativeUiController`、设置/更新接口已建立，并已通过云端接口回归 |
 | P3 Flutter prism_ui 页面 | [~] | 首页、扫描、设备控制、手势、听音统计、设置/日志已写入；仍需设备运行验收 |
 | P4 云端构建 | [x] | Actions [46161073269](https://github.com/ct-yx/fxxkHilife/actions/runs/46161073269) 对提交 `e446014` 已通过 Flutter 分析、UI contract、Gradle 测试和 Debug/Release APK 构建；产物记录在 [`UI_REWRITE_STATUS.md`](./UI_REWRITE_STATUS.md) |
-| P5 默认分支切换 | [x] | GitHub API 已确认默认分支为 `codex/prism-ui-rewrite`；`refactor/v2-alpha` 保留 |
+| P5 默认分支切换 | [~] | 品牌升级分支完成云端构建并推送后，将把 GitHub 默认分支切换为 `codex/nexaudio-rebrand`；`refactor/v2-alpha` 保留 |
 | P6 真机验收 | [ ] | 本机未发现 Android 设备；启动、扫描、连接、断开、后台重连、能力写入、底部安全区和日志导出仍需使用 Actions artifact 验证 |
 
 ## 3. 代码职责
@@ -89,6 +89,19 @@ fxxkhilife/native_ui_state
 - 主题、语言、日志、更新和壁纸设置。
 
 厂商 property group/key 只允许留在 `DeviceControlApi` 与 Repository 内部。新增能力必须先增加枚举/方法，再由页面调用。
+
+多厂商适配时，ANC 不能继续用一个全局 `mode + level` 假设表达。设备能力契约需要按型号分别发布：
+
+```text
+noiseControlModes       = off / cancellation / awareness / normal 等模式
+noiseCancellationLevel  = 仅在 cancellation 模式存在时提供
+transparencyLevel       = 仅在 awareness / ambient 模式存在时提供
+adaptiveMode             = 自适应降噪或环境声
+windNoiseMode            = 风噪抑制
+voiceBoostMode           = 人声增强
+```
+
+每个域都要独立记录 `read`、`write`、`readback`。模式存在不代表存在等级；没有对应域的型号返回 `unsupported`，Flutter 隐藏控件；证据不足的域返回 `unknown`，只展示未验证状态，不发送猜测命令。旧 Huawei `anc.level` 只能作为兼容投影，新厂商适配器不得把通透音量、环境声强度或其他子模式误映射为降噪等级。
 
 `NativeUiController` 不直接创建 `DeviceControlApi`，而是提交 `RuntimeCommand`；这样 UI、服务和 Tile 对连接生命周期拥有同一条命令路径。
 
@@ -137,15 +150,15 @@ fxxkhilife/native_ui_state
 
 真机结论必须写明设备、Android 版本、固件和具体路径；云端构建不能代替这一步。
 
-### P5 默认分支切换（已完成）
+### P5 默认分支切换（待品牌升级验证）
 
-当前默认分支已完成切换，状态核对命令为：
+品牌升级分支完成推送和云端构建后，使用以下命令核对并切换默认分支：
 
 ```bash
 gh repo view --json defaultBranchRef --jq '.defaultBranchRef.name'
 ```
 
-旧的 `refactor/v2-alpha` 分支保留，不删除。后续代码提交直接进入 `codex/prism-ui-rewrite`。
+旧的 `refactor/v2-alpha` 分支保留，不删除。后续代码提交直接进入 `codex/nexaudio-rebrand`。
 
 ## 5. 验证命令
 

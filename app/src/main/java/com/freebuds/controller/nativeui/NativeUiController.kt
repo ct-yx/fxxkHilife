@@ -2,7 +2,7 @@ package com.freebuds.controller.nativeui
 
 import android.content.Context
 import android.content.Intent
-import com.freebuds.controller.HilifeApplication
+import com.freebuds.controller.NexAudioApplication
 import com.freebuds.controller.bluetooth.BluetoothScanner
 import com.freebuds.controller.bluetooth.ScannedDevice
 import com.freebuds.controller.core.capability.EarbudCapability
@@ -42,9 +42,9 @@ import kotlinx.coroutines.launch
  */
 class NativeUiController(private val context: Context) {
     private val appContext = context.applicationContext
-    private val repository: DeviceRepository = HilifeApplication.instance.deviceRepository
-    private val runtime: EarbudRuntime = HilifeApplication.instance.earbudRuntime
-    private val settingsRepository = HilifeApplication.instance.settingsRepository
+    private val repository: DeviceRepository = NexAudioApplication.instance.deviceRepository
+    private val runtime: EarbudRuntime = NexAudioApplication.instance.earbudRuntime
+    private val settingsRepository = NexAudioApplication.instance.settingsRepository
     private val updateRepository = UpdateRepository(appContext, settingsRepository)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 

@@ -13,7 +13,7 @@ import com.freebuds.controller.service.BluetoothService
 import com.freebuds.controller.util.CrashReporter
 import com.freebuds.controller.util.LogBuffer
 
-class HilifeApplication : Application() {
+class NexAudioApplication : Application() {
 
     val settingsRepository by lazy { SettingsRepository(this) }
     val deviceRepository by lazy { DeviceRepository() }
@@ -59,7 +59,7 @@ class HilifeApplication : Application() {
     }
 
     companion object {
-        lateinit var instance: HilifeApplication
+        lateinit var instance: NexAudioApplication
             private set
     }
 }

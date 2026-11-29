@@ -1,6 +1,7 @@
 package com.freebuds.controller.i18n
 
 import android.content.Context
+import com.freebuds.controller.brand.BrandIdentity
 
 enum class I18nLocale(
     val tag: String,
@@ -71,7 +72,7 @@ private object SimplifiedChineseProvider : I18nProvider {
     override val localeTag: String = I18nLocale.ZH_CN.tag
 
     private val strings = mapOf(
-        "app.name" to "fxxkHilife",
+        "app.name" to BrandIdentity.DISPLAY_NAME,
         "common.back" to "返回",
         "common.cancel" to "取消",
         "common.none" to "无",
@@ -108,7 +109,7 @@ private object SimplifiedChineseProvider : I18nProvider {
 
         "notification.channel.bluetooth_status" to "蓝牙连接与 ANC 状态",
         "notification.channel.bluetooth_status_desc" to "显示当前 ANC 模式、听音时长、低延迟/音质状态",
-        "notification.service.title" to "fxxkHilife",
+        "notification.service.title" to BrandIdentity.DISPLAY_NAME,
         "notification.service.text" to "耳机服务运行中",
         "notification.action.anc_cancellation" to "降噪",
         "notification.action.anc_awareness" to "透传",
@@ -387,7 +388,7 @@ private object EnglishProvider : I18nProvider {
     override val localeTag: String = I18nLocale.EN.tag
 
     private val strings = mapOf(
-        "app.name" to "fxxkHilife",
+        "app.name" to BrandIdentity.DISPLAY_NAME,
         "common.back" to "Back",
         "common.cancel" to "Cancel",
         "common.none" to "None",
@@ -421,7 +422,7 @@ private object EnglishProvider : I18nProvider {
         "eq.preset.hifi_live" to "Hi-Fi Live",
         "notification.channel.bluetooth_status" to "Bluetooth and ANC status",
         "notification.channel.bluetooth_status_desc" to "Shows ANC mode, listening time, low-latency and sound-quality status",
-        "notification.service.title" to "fxxkHilife",
+        "notification.service.title" to BrandIdentity.DISPLAY_NAME,
         "notification.service.text" to "Earbud service is running",
         "notification.action.anc_cancellation" to "Noise cancellation",
         "notification.action.anc_awareness" to "Awareness",

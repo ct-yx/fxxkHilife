@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:prism_ui/prism_ui.dart';
 
 import '../app_state.dart';
+import '../brand.dart';
 import '../widgets/ui.dart';
 import 'legal_page.dart';
 
@@ -176,7 +177,7 @@ class SettingsPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('fxxkHilife', style: AppTextStyle.title3.of(context, emphasized: true)),
+                    Text(brandDisplayName, style: AppTextStyle.title3.of(context, emphasized: true)),
                     const SizedBox(height: 4),
                     Text(
                       '原生连接服务 + Flutter prism_ui 新界面',

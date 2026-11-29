@@ -10,7 +10,7 @@ import android.content.Intent
 import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
-import com.freebuds.controller.HilifeApplication
+import com.freebuds.controller.NexAudioApplication
 import com.freebuds.controller.data.ConnectionCommand
 import com.freebuds.controller.data.ConnectionState
 import com.freebuds.controller.data.ConnectionTrigger
@@ -42,7 +42,7 @@ class BluetoothService : Service() {
     private var propsJob: Job? = null
     private var notificationTickerJob: Job? = null
     private val connectionManager
-        get() = HilifeApplication.instance.deviceRepository.connectionManager
+        get() = NexAudioApplication.instance.deviceRepository.connectionManager
     private var systemBluetoothMonitor: SystemBluetoothMonitor? = null
 
     override fun onCreate() {
@@ -55,7 +55,7 @@ class BluetoothService : Service() {
             context = this,
             connectionManager = connectionManager,
             savedAddresses = {
-                HilifeApplication.instance.deviceRepository.getSavedAddresses().toSet()
+                NexAudioApplication.instance.deviceRepository.getSavedAddresses().toSet()
             },
             scope = scope,
         ).also { it.start() }
@@ -130,9 +130,9 @@ class BluetoothService : Service() {
     }
 
     private fun setAncMode(mode: String) {
-        val repo = HilifeApplication.instance.deviceRepository
+        val repo = NexAudioApplication.instance.deviceRepository
         if (repo.connectionState.value is ConnectionState.Connected) {
-            HilifeApplication.instance.earbudRuntime.submit(RuntimeCommand.SetAncMode(mode))
+            NexAudioApplication.instance.earbudRuntime.submit(RuntimeCommand.SetAncMode(mode))
         }
     }
 
@@ -140,7 +140,7 @@ class BluetoothService : Service() {
     private fun startPropsObserver() {
         propsJob?.cancel()
         propsJob = scope.launch {
-            HilifeApplication.instance.deviceRepository.props.collect { props ->
+            NexAudioApplication.instance.deviceRepository.props.collect { props ->
                 // 属性变化时立即刷新：ANC / 低延迟 / 音质模式实时更新
                 updateNotification(props)
             }
@@ -152,7 +152,7 @@ class BluetoothService : Service() {
         notificationTickerJob = scope.launch {
             while (isActive) {
                 delay(60_000)
-                val repo = HilifeApplication.instance.deviceRepository
+                val repo = NexAudioApplication.instance.deviceRepository
                 if (repo.connectionState.value is ConnectionState.Connected) {
                     // 听音时长随时间变化，需低频刷新；不重新查询设备，避免增加蓝牙压力
                     updateNotification(repo.props.value)

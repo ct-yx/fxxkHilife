@@ -9,6 +9,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.os.SystemClock
 import androidx.core.content.FileProvider
+import com.freebuds.controller.brand.BrandIdentity
 import com.freebuds.controller.adapter.huawei.HuaweiOpenFreebudsAdapter
 import com.freebuds.controller.adapter.huawei.protocol.HuaweiCommandExchange
 import com.freebuds.controller.adapter.huawei.protocol.HuaweiHandlerInitializationPolicy
@@ -125,7 +126,7 @@ data class DeviceProps(
 
 /**
  * 连接与属性的单一数据源。
- * 由 HilifeApplication 持有单例，连接服务和 Flutter API 共用。
+ * 由 NexAudioApplication 持有单例，连接服务和 Flutter API 共用。
  */
 class DeviceRepository : ConnectionManagerHost {
 
@@ -1262,7 +1263,7 @@ class DeviceRepository : ConnectionManagerHost {
                 dir.mkdirs()
                 dir.listFiles()?.filter { it.lastModified() < System.currentTimeMillis() - 7 * 24 * 60 * 60_000L }
                     ?.forEach { it.delete() }
-                val file = File(dir, "fxxkHilife_diagnostic_${System.currentTimeMillis()}.txt")
+                val file = File(dir, "${BrandIdentity.DISPLAY_NAME}_diagnostic_${System.currentTimeMillis()}.txt")
                 file.writeText(LogBuffer.getDiagnosticReport())
                 val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
                 val intent = Intent(Intent.ACTION_SEND).apply {

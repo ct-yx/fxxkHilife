@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="./docs/icon.png" alt="fxxkHilife Icon" width="128" height="128">
+  <img src="./docs/icon.png" alt="NexAudio Icon" width="128" height="128">
 </p>
 
-<h1 align="center">fxxkHilife</h1>
+<h1 align="center">NexAudio｜声域</h1>
 
 <p align="center">
-  <b>An open-source offline controller for HUAWEI FreeBuds / HONOR Earbuds</b><br>
+  <b>An open-source offline controller for multiple earbud brands</b><br>
   <sub>No HUAWEI account · No ads · No cloud dependency · Direct Bluetooth SPP control</sub>
 </p>
 
@@ -21,7 +21,7 @@
   <sub>Usage discussion · Crash reports · Bug feedback · Feature requests</sub>
 </p>
 
-> **Current development branch: `codex/prism-ui-rewrite`**
+> **Current development branch: `codex/nexaudio-rebrand`**
 > The old Compose pages were removed from the production graph. The new presentation layer is rebuilt with Flutter Add-to-App and `prism_ui`.
 > RFCOMM/SPP, model adapters, the foreground connection service and system tile remain native and are exposed through typed snapshots and semantic commands.
 
@@ -50,13 +50,13 @@ Use the group to discuss usage, submit crash reports, report compatibility issue
 - GitHub Actions [46161073269](https://github.com/ct-yx/fxxkHilife/actions/runs/46161073269) passes `flutter pub get`, `flutter analyze`, the UI contract, Gradle tests, and both Debug/Release APK builds.
 - The current toolchain is Flutter 3.47.0, AGP 9.1.0, Gradle 9.3.1, and Kotlin 2.4.0. `prism_ui v0.1.3` is vendored with the Flutter 3.47 compatibility imports. Debug APK SHA-256: `64ea52912b9f16ff8399599ff4404c3e1e9a1ba501d21940e78fd0a06529e410`; Release APK SHA-256: `6781a5f300f70b7752dc839606d56a781405b2daf5954cb969ef4f2b2b788ab0`.
 - Startup, scan, connection, read-back and background reconnect still need verification with the new APK.
-- `codex/prism-ui-rewrite` is already the GitHub default branch; old branches remain available.
+- After the branding upgrade is pushed and passes cloud validation, `codex/nexaudio-rebrand` will become the GitHub default branch; old branches remain available.
 
 ---
 
 ## What is this?
 
-fxxkHilife is a third-party, open-source, offline control panel for HUAWEI FreeBuds / HONOR Earbuds. It aims to restore everyday earbud controls without requiring account login, vendor ecosystem services, network access, ads, or data upload.
+NexAudio is a third-party, open-source, offline control panel for multiple earbud brands. It aims to restore everyday earbud controls without requiring account login, vendor ecosystem services, network access, ads, or data upload.
 
 It communicates with earbuds directly through classic Bluetooth **SPP / RFCOMM**. The protocol work is based on [OpenFreebuds](https://github.com/melianmiko/OpenFreebuds). The presentation layer is rebuilt independently in Flutter `prism_ui`; native code owns connection, device state and system services.
 

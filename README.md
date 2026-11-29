@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="./docs/icon.png" alt="fxxkHilife Icon" width="128" height="128">
+  <img src="./docs/icon.png" alt="NexAudio Icon" width="128" height="128">
 </p>
 
-<h1 align="center">fxxkHilife</h1>
+<h1 align="center">NexAudio｜声域</h1>
 
 <p align="center">
-  <b>面向 HUAWEI FreeBuds / HONOR Earbuds 的开源离线控制 App</b><br>
+  <b>面向多厂商耳机的开源离线控制 App</b><br>
   <sub>无需华为账号 · 无广告 · 不依赖云服务 · 通过 Bluetooth SPP 直接控制耳机</sub>
 </p>
 
@@ -21,7 +21,7 @@
   <sub>交流使用 · 提交崩溃报告 · 反馈问题 · 提出新功能需求</sub>
 </p>
 
-> **当前开发分支：`codex/prism-ui-rewrite`**
+> **当前开发分支：`codex/nexaudio-rebrand`**
 > 旧 Compose 页面已从生产代码删除，新的界面使用 Flutter Add-to-App + `prism_ui` 完全重写。
 > 连接服务、RFCOMM/SPP 协议和型号适配器保留在原生层，并通过类型化快照与语义命令提供给新 UI。
 
@@ -50,13 +50,13 @@ QQ 交流群：**1158933825**
 - GitHub Actions [46161073269](https://github.com/ct-yx/fxxkHilife/actions/runs/46161073269) 已通过 `flutter pub get`、`flutter analyze`、UI contract、Gradle 测试和 Debug/Release APK 构建。
 - 当前工具链为 Flutter 3.47.0、AGP 9.1.0、Gradle 9.3.1、Kotlin 2.4.0；`prism_ui v0.1.3` 已固定到仓库内并补齐 Flutter 3.47 导入。Debug APK SHA-256 为 `64ea52912b9f16ff8399599ff4404c3e1e9a1ba501d21940e78fd0a06529e410`，Release APK SHA-256 为 `6781a5f300f70b7752dc839606d56a781405b2daf5954cb969ef4f2b2b788ab0`。
 - 真机启动、扫描、连接、设置读回和后台重连仍需用 Actions artifact 在 Android 设备上验收；当前本机没有连接设备。
-- GitHub 默认分支已经切换为 `codex/prism-ui-rewrite`；旧分支保留。
+- GitHub 默认分支将在本分支通过云端构建后切换为 `codex/nexaudio-rebrand`；旧分支保留。
 
 ---
 
 ## 这是什么？
 
-fxxkHilife 是一个第三方、开源、离线的耳机控制面板，目标是让 HUAWEI FreeBuds / HONOR Earbuds 用户在不登录账号、不接入厂商生态、不上传数据的情况下，依然能控制耳机的常用功能。
+NexAudio｜声域是一个第三方、开源、离线的多厂商耳机控制面板，目标是让不同厂商耳机用户在不登录账号、不接入厂商生态、不上传数据的情况下，依然能控制耳机的常用功能。
 
 它直接使用经典蓝牙 **SPP / RFCOMM** 与耳机通信，协议实现参考了 [OpenFreebuds](https://github.com/melianmiko/OpenFreebuds) 的逆向工作。界面由 Flutter `prism_ui` 独立实现，原生层只负责连接、设备状态和系统服务。
 

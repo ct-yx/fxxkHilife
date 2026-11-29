@@ -1,4 +1,4 @@
-# Third-party notices
+# NexAudio third-party notices
 
 ## Project license and legal boundary
 

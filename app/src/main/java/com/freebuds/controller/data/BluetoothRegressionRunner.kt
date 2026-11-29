@@ -4,6 +4,7 @@ import android.bluetooth.BluetoothDevice
 import android.content.Context
 import androidx.core.content.FileProvider
 import com.freebuds.controller.BuildConfig
+import com.freebuds.controller.brand.BrandIdentity
 import com.freebuds.controller.bluetooth.BluetoothScanner
 import com.freebuds.controller.i18n.I18n
 import com.freebuds.controller.util.LogBuffer
@@ -155,7 +156,7 @@ class BluetoothRegressionRunner(
             try {
                 val dir = File(chooserContext.cacheDir, "logs")
                 dir.mkdirs()
-                val file = File(dir, "fxxkHilife_hardware_regression_${System.currentTimeMillis()}.txt")
+                val file = File(dir, "${BrandIdentity.DISPLAY_NAME}_hardware_regression_${System.currentTimeMillis()}.txt")
                 val boundedReport = limitReportBytes(report, REGRESSION_REPORT_MAX_BYTES)
                 val reportBytes = boundedReport.toByteArray(Charsets.UTF_8)
                 check(reportBytes.size <= REGRESSION_REPORT_MAX_BYTES) {
@@ -1396,7 +1397,7 @@ class BluetoothRegressionRunner(
         features: List<RegressionFeatureCheck>,
         earlyFailure: String?,
     ): String = buildString {
-        appendLine("fxxkHilife hardware regression report")
+        appendLine("${BrandIdentity.DISPLAY_NAME} hardware regression report")
         appendLine("format=2")
         appendLine("startedAt=$startedAt")
         appendLine("finishedAt=${System.currentTimeMillis()}")

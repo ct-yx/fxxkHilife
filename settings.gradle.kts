@@ -30,7 +30,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "fxxkHilife"
+rootProject.name = "NexAudio"
 include(":app")
 
 // Flutter Add-to-App generates this script after `flutter pub get`.

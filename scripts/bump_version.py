@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Update fxxkHilife version fields in one shot.
+"""Update NexAudio version fields in one shot.
 
 Usage:
   python3 scripts/bump_version.py 2.7.6 25 "Fix ANC jump and battery case level"

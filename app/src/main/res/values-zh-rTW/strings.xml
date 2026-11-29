@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">fxxkHilife</string>
-    <string name="service_notification_title">fxxkHilife</string>
+    <string name="app_name">NexAudio</string>
+    <string name="service_notification_title">NexAudio</string>
     <string name="service_notification_text">耳機服務執行中</string>
-    <string name="version_name">4.2.4</string>
+    <string name="version_name">4.7.3</string>
     <string name="back">返回</string>
     <string name="saved_devices_count">已儲存的裝置（%d）</string>
     <string name="connection_preferences">連線偏好</string>

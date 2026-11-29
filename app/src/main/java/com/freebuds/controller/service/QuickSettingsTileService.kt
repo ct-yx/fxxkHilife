@@ -6,7 +6,7 @@ import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import androidx.annotation.RequiresApi
-import com.freebuds.controller.HilifeApplication
+import com.freebuds.controller.NexAudioApplication
 import com.freebuds.controller.R
 import com.freebuds.controller.data.ConnectionCommand
 import com.freebuds.controller.data.ConnectionCommandResult
@@ -32,7 +32,7 @@ class QuickSettingsTileService : TileService() {
     private val scope = MainScope()
     private var propsJob: Job? = null
     private val connectionManager
-        get() = HilifeApplication.instance.deviceRepository.connectionManager
+        get() = NexAudioApplication.instance.deviceRepository.connectionManager
 
     override fun onTileAdded() {
         super.onTileAdded()
@@ -51,7 +51,7 @@ class QuickSettingsTileService : TileService() {
         // v2.7.0 修复：响应式更新（props 变化时自动刷新 Tile）
         if (propsJob == null) {
             propsJob = scope.launch {
-                HilifeApplication.instance.deviceRepository.props.collect {
+                NexAudioApplication.instance.deviceRepository.props.collect {
                     updateTileState()
                 }
             }
@@ -66,7 +66,7 @@ class QuickSettingsTileService : TileService() {
 
     override fun onClick() {
         super.onClick()
-        val repo = HilifeApplication.instance.deviceRepository
+        val repo = NexAudioApplication.instance.deviceRepository
         when (repo.connectionState.value) {
             is ConnectionState.Connected -> cycleAncMode()
             is ConnectionState.Connecting -> updateTileState()
@@ -75,7 +75,7 @@ class QuickSettingsTileService : TileService() {
     }
 
     private fun cycleAncMode() {
-        val repo = HilifeApplication.instance.deviceRepository
+        val repo = NexAudioApplication.instance.deviceRepository
         val currentMode = repo.props.value.ancMode
         val nextMode = if (currentMode == null) "cancellation" else nextAncMode(currentMode)
 
@@ -92,14 +92,14 @@ class QuickSettingsTileService : TileService() {
         }
 
         scope.launch {
-            HilifeApplication.instance.earbudRuntime.submit(RuntimeCommand.SetAncMode(nextMode))
+            NexAudioApplication.instance.earbudRuntime.submit(RuntimeCommand.SetAncMode(nextMode))
             delay(300)
             updateTileState()
         }
     }
 
     private fun connectLastSavedOrOpenApp() {
-        val repo = HilifeApplication.instance.deviceRepository
+        val repo = NexAudioApplication.instance.deviceRepository
         val accepted = (
             connectionManager.submit(
                 ConnectionCommand.AutoConnectLastSaved(ConnectionTrigger.TileAction)
@@ -124,7 +124,7 @@ class QuickSettingsTileService : TileService() {
     }
 
     private fun updateTileState() {
-        val repo = HilifeApplication.instance.deviceRepository
+        val repo = NexAudioApplication.instance.deviceRepository
         val connState = repo.connectionState.value
         qsTile?.apply {
             when (connState) {

@@ -6,19 +6,20 @@ import 'package:prism_ui/prism_ui.dart';
 import 'app_state.dart';
 import 'app_shell.dart';
 import 'native_bridge.dart';
+import 'brand.dart';
 
-void runFxxkHilife() {
-  runApp(const FxxkHilifeApp());
+void runNexAudio() {
+  runApp(const NexAudioApp());
 }
 
-class FxxkHilifeApp extends StatefulWidget {
-  const FxxkHilifeApp({super.key});
+class NexAudioApp extends StatefulWidget {
+  const NexAudioApp({super.key});
 
   @override
-  State<FxxkHilifeApp> createState() => _FxxkHilifeAppState();
+  State<NexAudioApp> createState() => _NexAudioAppState();
 }
 
-class _FxxkHilifeAppState extends State<FxxkHilifeApp> {
+class _NexAudioAppState extends State<NexAudioApp> {
   late final AppState appState;
 
   @override
@@ -63,7 +64,7 @@ class _FxxkHilifeAppState extends State<FxxkHilifeApp> {
   @override
   Widget build(BuildContext context) {
     return PrismApp(
-      title: 'fxxkHilife',
+      title: brandDisplayName,
       theme: _lightTheme,
       darkTheme: _darkTheme,
       themeMode: _themeMode,

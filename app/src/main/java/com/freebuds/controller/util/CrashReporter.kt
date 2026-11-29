@@ -3,6 +3,7 @@ package com.freebuds.controller.util
 import android.content.Context
 import android.os.Process
 import com.freebuds.controller.BuildConfig
+import com.freebuds.controller.brand.BrandIdentity
 import java.io.File
 import java.io.PrintWriter
 import java.io.StringWriter
@@ -103,7 +104,7 @@ object CrashReporter {
                 throwable.printStackTrace(PrintWriter(writer))
             }.toString()
             val text = buildString {
-                appendLine("fxxkHilife uncaught exception")
+                appendLine("${BrandIdentity.DISPLAY_NAME} uncaught exception")
                 appendLine("appVersion=${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
                 appendLine("timestamp=${Instant.now()}")
                 appendLine("thread=$threadName")

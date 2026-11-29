@@ -1,8 +1,8 @@
-# 新 UI 当前状态
+# NexAudio 新 UI 当前状态
 
 > 更新时间：2026-11-29
-> 当前分支：`codex/prism-ui-rewrite`
-> GitHub 默认分支：`codex/prism-ui-rewrite`
+> 当前分支：`codex/nexaudio-rebrand`
+> 目标 GitHub 默认分支：`codex/nexaudio-rebrand`
 
 这是当前 UI 重写的唯一状态入口。旧 Compose、玻璃渲染和壁纸路线只在
 [`DEVELOPMENT_LOG_LEGACY.md`](./DEVELOPMENT_LOG_LEGACY.md)、[`docs/UI_BASELINE.md`](./UI_BASELINE.md)
@@ -40,7 +40,7 @@ EarbudConnectionManager / RFCOMM-SPP / 型号适配器
 | 上游新型号能力迁移 | FreeBuds 3、HONOR Earbuds S2、FreeBuds Pro 5、FreeClip 2 已进入原生能力表；仍待各型号 Android 实测 |
 | 底部空白布局修复 | `PrismScaffold.footInset` 使用导航栏高度；`PageScroll` 使用 `contentTopPadding` 和 `bottomInset` |
 | 耳机图标回归 | `flutter_ui/lib/src/widgets/ui.dart` 的 `EarbudIcon` 统一绘制双耳机和充电盒 |
-| GitHub 默认分支切换 | `gh repo view` 已确认默认分支为 `codex/prism-ui-rewrite` |
+| 默认分支切换 | 品牌升级验证完成后将切换为 `codex/nexaudio-rebrand` |
 
 ## 云端构建证据
 

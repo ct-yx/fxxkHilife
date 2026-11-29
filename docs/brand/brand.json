@@ -1,0 +1,19 @@
+{
+  "brandId": "nexaudio",
+  "displayName": "NexAudio",
+  "localizedName": {
+    "zh-CN": "声域",
+    "en": "NexAudio",
+    "zh-TW": "聲域"
+  },
+  "descriptor": "开源多厂商耳机控制器",
+  "applicationId": "com.freebuds.controller",
+  "androidNamespace": "com.freebuds.controller",
+  "legacyDisplayName": "fxxkHilife",
+  "repositorySlug": "fxxkHilife",
+  "repositoryUrl": "https://github.com/ct-yx/fxxkHilife",
+  "websiteUrl": "https://ct-yx.github.io/fxxkHilife/",
+  "qqGroup": "1158933825",
+  "iconSource": "nexaudio-icon-primary.png",
+  "iconVersion": "v1-primary"
+}

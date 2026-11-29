@@ -1,14 +1,24 @@
 # Development History
 
-> 当前页面只记录 `codex/prism-ui-rewrite` 分支从 `7273f2e`（2026-11-22）开始的新 UI 重构工作。旧 Android UI、玻璃渲染路线和更早版本记录已移至 [历史开发日志](docs/DEVELOPMENT_LOG_LEGACY.md)。
+> 当前页面只记录 `codex/nexaudio-rebrand` 分支从 `7273f2e`（2026-11-22）开始的新 UI 重构工作。旧 Android UI、玻璃渲染路线和更早版本记录已移至 [历史开发日志](docs/DEVELOPMENT_LOG_LEGACY.md)。
 >
 > 当前 UI 使用 Flutter Add-to-App + `prism_ui`，连接服务、RFCOMM/SPP 协议和型号适配器仍由原生层负责；本页只记录当前重构分支的可审计状态。
+
+## v4.7.3-brand.1 (2026-11-29)
+
+### NexAudio｜声域品牌升级
+
+- 产品对外名称统一为 **NexAudio｜声域**，新增品牌配置、Logo 源稿、Android/网站图标和品牌盘点文档。
+- Android 显示身份、通知、诊断报告、Flutter 标题和设置页统一使用 NexAudio；`applicationId`、Kotlin namespace、Flutter module identifier、MethodChannel 和更新 URL 保持稳定，保证旧版本升级与运行时契约不被破坏。
+- 网站改为内容优先的深色中性视觉，使用单一暖橙强调色、统一 favicon 和响应式布局；旧仓库 slug 继续作为兼容地址。
+- 法律与隐私文档、英文文档、README 和当前状态入口同步到多厂商耳机定位；历史日志和第三方研究快照保留原始事实。
+- 本轮没有新增 Flutter 依赖或引入额外运行时库。APK 包体是否变化以本分支 GitHub Actions 产物为准，不能用文档或图标源稿大小推断最终包体。
 
 ## v4.7.3-ui.2 (2026-11-29)
 
 ### Flutter prism_ui UI 收口与云端验收
 
-- `codex/prism-ui-rewrite` 已成为 GitHub 默认分支；旧的 `refactor/v2-alpha` 分支保留。
+- `codex/nexaudio-rebrand` 将在品牌升级验证完成后成为 GitHub 默认分支；旧的 `refactor/v2-alpha` 分支保留。
 - 修复 `SectionHeader` 的 Flutter 语法错误，提交 `e446014` 已推送。
 - 修复所有页面底部大块空白的布局链路：`PrismScaffold` 将 `NavigationBar.height` 传入 `footInset`，`PageScroll` 使用 prism_ui 的 `contentTopPadding` 和 `bottomInset`，不再把顶部安全区当作底部导航栏高度。
 - 新增统一 `EarbudIcon` 自绘图标，首页、设备页、扫描页、保存设备列表和设置页共用双耳机/充电盒图形。
