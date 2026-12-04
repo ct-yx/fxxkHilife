@@ -1,15 +1,15 @@
 # 品牌迁移盘点
 
-> 盘点日期：2026-11-29
+> 盘点日期：2026-12-04
 > 分支：`codex/nexaudio-rebrand`
 
 ## 仓库规模
 
 | 范围 | 文件数 | 说明 |
 | --- | ---: | --- |
-| Git 跟踪文件 | 706 | 包含应用、Flutter、文档、测试和固定研究快照 |
-| 工作区文件 | 712 | `find` 统计，含 6 个被忽略文件；本地诊断/对话附件不进入提交 |
-| 项目自有跟踪文件（排除研究快照和固定 UI 依赖） | 197 | 本轮品牌迁移的主要范围 |
+| Git 跟踪文件 | 708 | 包含应用、Flutter、文档、测试和固定研究快照 |
+| 工作区文件 | 714 | `find` 统计，含 6 个被忽略文件；本地诊断/对话附件不进入提交 |
+| 项目自有跟踪文件（排除研究快照和固定 UI 依赖） | 199 | 本轮品牌迁移的主要范围 |
 | `reference/openfreebuds/` | 313 | GPL 研究快照，保持上游名称和版权边界 |
 | `flutter_ui/vendor/prism_ui/` | 196 | 固定 UI 依赖，保持上游名称和许可证 |
 
@@ -22,12 +22,12 @@
 | Android 显示身份 | `strings.xml`、通知、Quick Settings | 改为 NexAudio；包名保持不变 |
 | Flutter 显示身份 | `brand.dart`、App 标题、设置页、法律页 | 使用统一品牌常量 |
 | Android 工程身份 | `applicationId`、namespace、Kotlin package | 首轮保留，避免升级断裂 |
-| 图标 | `docs/icon.png`、`mipmap-*`、`generated_icons/` | 使用 NexAudio 主图标统一导出 |
-| 网站 | `docs/index.html`、SEO、favicon、sitemap | 更新品牌文字和视觉变量；旧 Pages URL 暂作兼容地址 |
+| 图标 | `docs/brand/`、`docs/icon-*.png`、`mipmap-*`、`generated_icons/` | 使用深色/浅色 NexAudio 图标；Android 默认沿用深色版本 |
+| 网站 | `docs/index.html`、SEO、favicon、sitemap | 全新单页结构；支持深浅主题切换；旧 Pages URL 由 GitHub 重定向兼容 |
 | 文档 | README、法律、第三方声明、当前开发日志 | 更新公开品牌，历史日志保留历史事实 |
 | 发布 | `.github/workflows/build.yml`、脚本、artifact 名称 | 新产物使用 NexAudio；旧 Release URL 继续可访问 |
-| 更新 | `UpdateRepository`、`docs/update.json` | 新地址迁移前保留旧仓库 URL，避免线上更新断链 |
-| GitHub 元数据 | 仓库名、描述、首页、Topics | 本分支先准备代码和文案；仓库 slug 改名单独执行 |
+| 更新 | `UpdateRepository`、`docs/update.json` | 新仓库地址为主入口，旧仓库 Pages/Release 地址保留 fallback |
+| GitHub 元数据 | 仓库名、描述、首页、Topics | 仓库已迁移到 `ct-yx/nexaudio`；默认分支保持不变 |
 
 ## 明确不替换
 
@@ -40,10 +40,10 @@
 
 ```text
 [x] 当前应用、通知、Flutter 标题显示 NexAudio
-[x] 主图标覆盖网站、Android 和文档图标；测试群社交封面已更新为 NexAudio 版本
+[x] 深色/浅色图标覆盖网站导航、favicon 和文档资产；Android 启动图标保留深色默认版本
 [x] README、法律、第三方声明和当前日志不再把旧名当作当前产品名
 [x] CI 配置的新产物使用 NexAudio 前缀
-[x] 旧包名通过本分支云端构建；更新 URL 未被提前改成不存在的新地址
+[x] 旧包名通过本分支云端构建；新仓库更新 URL 与旧地址 fallback 均已保留
 [x] 旧名残留只存在于兼容 URL、通道标识、迁移配置、历史日志或第三方说明
 [x] GitHub Actions 通过本分支 Flutter、静态契约、Gradle 测试和 APK 构建
 ```

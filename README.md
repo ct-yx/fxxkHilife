@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <a href="https://ct-yx.github.io/fxxkHilife/"><b>项目主页</b></a> ·
+  <a href="https://ct-yx.github.io/nexaudio/"><b>项目主页</b></a> ·
   <a href="./README_EN.md">English</a> ·
-  <a href="https://github.com/ct-yx/fxxkHilife/releases/latest">下载最新版</a> ·
-  <a href="https://github.com/ct-yx/fxxkHilife/issues">反馈问题 / 参与测试</a>
+  <a href="https://github.com/ct-yx/nexaudio/releases/latest">下载最新版</a> ·
+  <a href="https://github.com/ct-yx/nexaudio/issues">反馈问题 / 参与测试</a>
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@
 
 完整介绍、下载入口、演示素材和开发日志见 GitHub Pages：
 
-<https://ct-yx.github.io/fxxkHilife/>
+<https://ct-yx.github.io/nexaudio/>
 
 当前分支更新记录：[`DEVELOPMENT_LOG.md`](./DEVELOPMENT_LOG.md) · 旧版本历史：[`docs/DEVELOPMENT_LOG_LEGACY.md`](./docs/DEVELOPMENT_LOG_LEGACY.md)
 
@@ -47,7 +47,7 @@ QQ 交流群：**1158933825**
 ## 当前开发阶段
 
 - Flutter 页面、原生 UI 接口和统一 `EarbudRuntime` 命令入口已建立。
-- GitHub Actions [46233216278](https://github.com/ct-yx/fxxkHilife/actions/runs/46233216278) 已通过 `flutter pub get`、`flutter analyze`、UI contract、Gradle 测试和 Debug/Release APK 构建；Debug/Release 产物已统一使用 `NexAudio-` 前缀。
+- GitHub Actions [46233216278](https://github.com/ct-yx/nexaudio/actions/runs/46233216278) 已通过 `flutter pub get`、`flutter analyze`、UI contract、Gradle 测试和 Debug/Release APK 构建；Debug/Release 产物已统一使用 `NexAudio-` 前缀。
 - 当前工具链为 Flutter 3.47.0、AGP 9.1.0、Gradle 9.3.1、Kotlin 2.4.0；`prism_ui v0.1.3` 已固定到仓库内并补齐 Flutter 3.47 导入。Debug APK SHA-256 为 `64ea52912b9f16ff8399599ff4404c3e1e9a1ba501d21940e78fd0a06529e410`，Release APK SHA-256 为 `6781a5f300f70b7752dc839606d56a781405b2daf5954cb969ef4f2b2b788ab0`。
 - 真机启动、扫描、连接、设置读回和后台重连仍需用 Actions artifact 在 Android 设备上验收；当前本机没有连接设备。
 - GitHub 默认分支已经切换为 `codex/nexaudio-rebrand`；旧分支保留。
@@ -79,18 +79,9 @@ NexAudio｜声域是一个第三方、开源、离线的多厂商耳机控制面
 
 ---
 
-## 功能展示
+## 实测资料
 
-> 以下素材为 FreeBuds 6i 实机录制，更多展示见 [项目主页](https://ct-yx.github.io/fxxkHilife/)。
-
-| 展示 | 文件 |
-|------|------|
-| 初次进入应用：权限引导、扫描与主界面 | [`docs/demo_first_launch.mp4`](./docs/demo_first_launch.mp4) |
-| 常驻通知信息显示：ANC、低延迟、音质、电量、听音时长 | [`docs/notification_status.jpg`](./docs/notification_status.jpg) |
-| 重新连接手机后自动开启低延迟 / 游戏模式 | [`docs/demo_auto_low_latency.mp4`](./docs/demo_auto_low_latency.mp4) |
-| 不打开应用切换 ANC 模式 | [`docs/demo_anc_without_app.mp4`](./docs/demo_anc_without_app.mp4) |
-
----
+旧版实测视频和截图已暂时移出当前发布面。新 UI 和真实设备重新验收后，再补充首页、设备页、连接和控制演示。
 
 ## 已支持 / 计划验证的设备
 
@@ -132,8 +123,8 @@ NexAudio｜声域是一个第三方、开源、离线的多厂商耳机控制面
 
 反馈入口：
 
-- GitHub Issues：<https://github.com/ct-yx/fxxkHilife/issues>
-- Release 页面：<https://github.com/ct-yx/fxxkHilife/releases>
+- GitHub Issues：<https://github.com/ct-yx/nexaudio/issues>
+- Release 页面：<https://github.com/ct-yx/nexaudio/releases>
 
 ---
 
@@ -152,8 +143,8 @@ NexAudio｜声域是一个第三方、开源、离线的多厂商耳机控制面
 ## 构建
 
 ```bash
-git clone https://github.com/ct-yx/fxxkHilife.git
-cd fxxkHilife
+git clone https://github.com/ct-yx/nexaudio.git
+cd nexaudio
 cd flutter_ui && flutter pub get && cd ..
 ./gradlew :app:assembleDebug
 ```

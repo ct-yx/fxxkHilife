@@ -10,10 +10,10 @@
 
 - 产品对外名称统一为 **NexAudio｜声域**，新增品牌配置、Logo 源稿、Android/网站图标和品牌盘点文档。
 - Android 显示身份、通知、诊断报告、Flutter 标题和设置页统一使用 NexAudio；`applicationId`、Kotlin namespace、Flutter module identifier、MethodChannel 和更新 URL 保持稳定，保证旧版本升级与运行时契约不被破坏。
-- 网站改为内容优先的深色中性视觉，使用单一暖橙强调色、统一 favicon 和响应式布局；旧仓库 slug 继续作为兼容地址。
+- 网站改为内容优先的 NexAudio 深浅主题单页，使用正式图标的深色/浅色变体、单一暖橙强调色和响应式布局；旧仓库地址只作为更新 fallback。
 - 法律与隐私文档、英文文档、README 和当前状态入口同步到多厂商耳机定位；历史日志和第三方研究快照保留原始事实。
 - 本轮没有新增 Flutter 依赖或引入额外运行时库。APK 包体是否变化以本分支 GitHub Actions 产物为准，不能用文档或图标源稿大小推断最终包体。
-- 最终复核构建为 GitHub Actions [46233216278](https://github.com/ct-yx/fxxkHilife/actions/runs/46233216278)，对应提交 `9315c3e`；Flutter 分析、UI contract、Gradle 测试以及 Debug/Release APK 构建均通过，产物前缀为 `NexAudio-`，并已将本分支设为 GitHub 默认分支。
+- 最终复核构建为 GitHub Actions [46233216278](https://github.com/ct-yx/nexaudio/actions/runs/46233216278)，对应提交 `9315c3e`；Flutter 分析、UI contract、Gradle 测试以及 Debug/Release APK 构建均通过，产物前缀为 `NexAudio-`，并已将本分支设为 GitHub 默认分支。
 
 ## v4.7.3-ui.2 (2026-11-29)
 
@@ -23,7 +23,7 @@
 - 修复 `SectionHeader` 的 Flutter 语法错误，提交 `e446014` 已推送。
 - 修复所有页面底部大块空白的布局链路：`PrismScaffold` 将 `NavigationBar.height` 传入 `footInset`，`PageScroll` 使用 prism_ui 的 `contentTopPadding` 和 `bottomInset`，不再把顶部安全区当作底部导航栏高度。
 - 新增统一 `EarbudIcon` 自绘图标，首页、设备页、扫描页、保存设备列表和设置页共用双耳机/充电盒图形。
-- GitHub Actions [46161073269](https://github.com/ct-yx/fxxkHilife/actions/runs/46161073269) 已通过 `git diff --check`、`flutter pub get`、`flutter analyze`、UI contract、Gradle 测试以及 Debug/Release APK 构建。
+- GitHub Actions [46161073269](https://github.com/ct-yx/nexaudio/actions/runs/46161073269) 已通过 `git diff --check`、`flutter pub get`、`flutter analyze`、UI contract、Gradle 测试以及 Debug/Release APK 构建。
 - Release APK SHA-256=`6781a5f300f70b7752dc839606d56a781405b2daf5954cb969ef4f2b2b788ab0`；Debug APK SHA-256=`64ea52912b9f16ff8399599ff4404c3e1e9a1ba501d21940e78fd0a06529e410`。
 - 构建和静态检查不等于真机 UI 或蓝牙验收；底部安全区、耳机图标、扫描连接、后台重连和无障碍仍需设备实测。
 

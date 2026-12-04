@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <a href="https://ct-yx.github.io/fxxkHilife/"><b>Project Home</b></a> ·
+  <a href="https://ct-yx.github.io/nexaudio/"><b>Project Home</b></a> ·
   <a href="./README.md">中文</a> ·
-  <a href="https://github.com/ct-yx/fxxkHilife/releases/latest">Download latest</a> ·
-  <a href="https://github.com/ct-yx/fxxkHilife/issues">Report / Join testing</a>
+  <a href="https://github.com/ct-yx/nexaudio/releases/latest">Download latest</a> ·
+  <a href="https://github.com/ct-yx/nexaudio/issues">Report / Join testing</a>
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@
 
 Full introduction, download links, demos, and development logs are available on GitHub Pages:
 
-<https://ct-yx.github.io/fxxkHilife/>
+<https://ct-yx.github.io/nexaudio/>
 
 Current branch log: [`DEVELOPMENT_LOG.md`](./DEVELOPMENT_LOG.md) · Legacy history: [`docs/DEVELOPMENT_LOG_LEGACY.md`](./docs/DEVELOPMENT_LOG_LEGACY.md)
 
@@ -47,7 +47,7 @@ Use the group to discuss usage, submit crash reports, report compatibility issue
 ## Current development stage
 
 - The Flutter pages, native UI interface and unified `EarbudRuntime` command seam are in place.
-- GitHub Actions [46233216278](https://github.com/ct-yx/fxxkHilife/actions/runs/46233216278) passes `flutter pub get`, `flutter analyze`, the UI contract, Gradle tests, and both Debug/Release APK builds; Debug and Release artifacts use the `NexAudio-` prefix.
+- GitHub Actions [46233216278](https://github.com/ct-yx/nexaudio/actions/runs/46233216278) passes `flutter pub get`, `flutter analyze`, the UI contract, Gradle tests, and both Debug/Release APK builds; Debug and Release artifacts use the `NexAudio-` prefix.
 - The current toolchain is Flutter 3.47.0, AGP 9.1.0, Gradle 9.3.1, and Kotlin 2.4.0. `prism_ui v0.1.3` is vendored with the Flutter 3.47 compatibility imports. Debug APK SHA-256: `64ea52912b9f16ff8399599ff4404c3e1e9a1ba501d21940e78fd0a06529e410`; Release APK SHA-256: `6781a5f300f70b7752dc839606d56a781405b2daf5954cb969ef4f2b2b788ab0`.
 - Startup, scan, connection, read-back and background reconnect still need verification with the new APK.
 - `codex/nexaudio-rebrand` is now the GitHub default branch; old branches remain available.
@@ -79,18 +79,9 @@ The project is still evolving quickly. Testers with more earbud models are very 
 
 ---
 
-## Demos
+## Measurement materials
 
-> Recorded on FreeBuds 6i. More previews are available on the [project home page](https://ct-yx.github.io/fxxkHilife/).
-
-| Demo | File |
-|------|------|
-| First launch: permission guide, scan, and home flow | [`docs/demo_first_launch.mp4`](./docs/demo_first_launch.mp4) |
-| Persistent notification status: ANC, low-latency, sound quality, battery, listening duration | [`docs/notification_status.jpg`](./docs/notification_status.jpg) |
-| Auto low-latency / game mode after reconnecting to phone | [`docs/demo_auto_low_latency.mp4`](./docs/demo_auto_low_latency.mp4) |
-| Switch ANC without opening the app | [`docs/demo_anc_without_app.mp4`](./docs/demo_anc_without_app.mp4) |
-
----
+Older test videos and screenshots have been temporarily removed from the current release surface. New homepage, device, connection, and control captures will be added after the new UI is verified on real devices.
 
 ## Supported / planned-to-verify devices
 
@@ -132,8 +123,8 @@ Please include:
 
 Feedback:
 
-- GitHub Issues: <https://github.com/ct-yx/fxxkHilife/issues>
-- Releases: <https://github.com/ct-yx/fxxkHilife/releases>
+- GitHub Issues: <https://github.com/ct-yx/nexaudio/issues>
+- Releases: <https://github.com/ct-yx/nexaudio/releases>
 
 ---
 
@@ -152,8 +143,8 @@ Feedback:
 ## Build
 
 ```bash
-git clone https://github.com/ct-yx/fxxkHilife.git
-cd fxxkHilife
+git clone https://github.com/ct-yx/nexaudio.git
+cd nexaudio
 cd flutter_ui && flutter pub get && cd ..
 ./gradlew :app:assembleDebug
 ```

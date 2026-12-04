@@ -10,10 +10,11 @@
   "applicationId": "com.freebuds.controller",
   "androidNamespace": "com.freebuds.controller",
   "legacyDisplayName": "fxxkHilife",
-  "repositorySlug": "fxxkHilife",
-  "repositoryUrl": "https://github.com/ct-yx/fxxkHilife",
-  "websiteUrl": "https://ct-yx.github.io/fxxkHilife/",
+  "repositorySlug": "nexaudio",
+  "repositoryUrl": "https://github.com/ct-yx/nexaudio",
+  "websiteUrl": "https://ct-yx.github.io/nexaudio/",
   "qqGroup": "1158933825",
-  "iconSource": "nexaudio-icon-primary.png",
-  "iconVersion": "v1-primary"
+  "iconSource": "nexaudio-icon-dark.png",
+  "iconVariants": ["nexaudio-icon-dark.png", "nexaudio-icon-light.png"],
+  "iconVersion": "v2-theme-pairs"
 }

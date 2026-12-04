@@ -44,7 +44,7 @@ EarbudConnectionManager / RFCOMM-SPP / 型号适配器
 
 ## 云端构建证据
 
-品牌升级分支最新构建：Run [`46233216278`](https://github.com/ct-yx/fxxkHilife/actions/runs/46233216278)，提交 `9315c3e`，Flutter 分析、UI contract、Gradle 测试和 Debug/Release APK 全部成功。产物名称为：
+品牌升级分支最新构建：Run [`46233216278`](https://github.com/ct-yx/nexaudio/actions/runs/46233216278)，提交 `9315c3e`，Flutter 分析、UI contract、Gradle 测试和 Debug/Release APK 全部成功。产物名称为：
 
 ```text
 NexAudio-UI_GLASS_BITMAP_FIX_V1-v4.7.3-107
@@ -56,8 +56,8 @@ Run 46233216278 的 Release APK 为 22,443,055 bytes，Debug APK 为 67,452,210 
 
 以下是重构起点提交的历史构建证据，保留用于对照：
 
-Run [`46161073269`](https://github.com/ct-yx/fxxkHilife/actions/runs/46161073269)
-对应提交 [`e446014`](https://github.com/ct-yx/fxxkHilife/commit/e446014e690b43b4d5dfe2f025ee1026c06a7ab3)，以下步骤均通过：
+Run [`46161073269`](https://github.com/ct-yx/nexaudio/actions/runs/46161073269)
+对应提交 [`e446014`](https://github.com/ct-yx/nexaudio/commit/e446014e690b43b4d5dfe2f025ee1026c06a7ab3)，以下步骤均通过：
 
 ```text
 git diff --check
@@ -69,9 +69,9 @@ python3 scripts/validate_ui_contract.py
 
 产物：
 
-- Release APK：[`fxxkHilife-UI_GLASS_BITMAP_FIX_V1-v4.7.3-107`](https://github.com/ct-yx/fxxkHilife/actions/runs/46161073269/artifacts/15269473167)，SHA-256 `6781a5f300f70b7752dc839606d56a781405b2daf5954cb969ef4f2b2b788ab0`
-- Debug APK：[`fxxkHilife-debug-UI_GLASS_BITMAP_FIX_V1-v4.7.3-107`](https://github.com/ct-yx/fxxkHilife/actions/runs/46161073269/artifacts/15269782117)，SHA-256 `64ea52912b9f16ff8399599ff4404c3e1e9a1ba501d21940e78fd0a06529e410`
-- 自动化报告：[`automated-test-report`](https://github.com/ct-yx/fxxkHilife/actions/runs/46161073269/artifacts/15269896723)
+- Release APK：[`fxxkHilife-UI_GLASS_BITMAP_FIX_V1-v4.7.3-107`](https://github.com/ct-yx/nexaudio/actions/runs/46161073269/artifacts/15269473167)，SHA-256 `6781a5f300f70b7752dc839606d56a781405b2daf5954cb969ef4f2b2b788ab0`
+- Debug APK：[`fxxkHilife-debug-UI_GLASS_BITMAP_FIX_V1-v4.7.3-107`](https://github.com/ct-yx/nexaudio/actions/runs/46161073269/artifacts/15269782117)，SHA-256 `64ea52912b9f16ff8399599ff4404c3e1e9a1ba501d21940e78fd0a06529e410`
+- 自动化报告：[`automated-test-report`](https://github.com/ct-yx/nexaudio/actions/runs/46161073269/artifacts/15269896723)
 
 云端构建证明源码能通过 Flutter 分析、静态契约、JVM 测试和 Android 打包。它不证明真实设备上的首帧布局、底部空白、蓝牙连接、后台重连或无障碍体验已经验收。
 

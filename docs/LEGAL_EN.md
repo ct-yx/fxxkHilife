@@ -93,7 +93,7 @@ To the extent permitted by law, you will defend, indemnify, and hold harmless th
 
 The Project may update this document as the release, license, features, or law changes, with a new version and effective date in the repository, project home, or release notes. Continuing to use a later version means accepting its updated boundaries; if you disagree, stop using it and handle existing copies as required by the applicable license.
 
-If any term is held invalid or unenforceable, the remaining terms continue and the affected term should be enforced as closely as law permits to its original purpose. Failure to exercise a right promptly is not a permanent waiver. For source, licensing, vulnerability, or privacy questions, use the [GitHub repository](https://github.com/ct-yx/fxxkHilife) Issues or discussion channels.
+If any term is held invalid or unenforceable, the remaining terms continue and the affected term should be enforced as closely as law permits to its original purpose. Failure to exercise a right promptly is not a permanent waiver. For source, licensing, vulnerability, or privacy questions, use the [GitHub repository](https://github.com/ct-yx/nexaudio) Issues or discussion channels.
 
 ## 13. Governing law and disputes
 

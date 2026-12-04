@@ -8,7 +8,7 @@ displayName: NexAudio
 localizedName: 声域
 descriptor: 开源多厂商耳机控制器
 applicationId: com.freebuds.controller
-repositorySlug: fxxkHilife
+repositorySlug: nexaudio
 ```
 
 NexAudio 是面向多厂商耳机的开源 Android 控制器。品牌描述产品方向；兼容性必须按厂商、型号、固件和实测证据单独标注。
@@ -19,7 +19,7 @@ NexAudio 是面向多厂商耳机的开源 Android 控制器。品牌描述产�
 - 不把 Huawei、HONOR、FreeBuds、Buds 或其他厂商名称写进产品品牌。
 - 厂商协议适配器继续使用厂商命名，例如 `HuaweiOpenFreebudsAdapter`，这是技术实现名称，不是品牌名称。
 - `com.freebuds.controller` 和 `com.freebuds.controller.flutter_ui` 暂时保留，确保旧版 Android 安装可以升级。
-- GitHub 仓库 slug 仍为 `fxxkHilife`，直到完成仓库改名、Pages 重定向和更新地址迁移。
+- GitHub 仓库 slug 为 `nexaudio`；旧 `fxxkHilife` 地址保留为更新兼容 fallback。
 
 ## 视觉方向
 
@@ -33,8 +33,9 @@ NexAudio 是面向多厂商耳机的开源 Android 控制器。品牌描述产�
 ## 资产
 
 - Logo 源稿：[`docs/brand/nexaudio-mark.svg`](./brand/nexaudio-mark.svg)
-- 归一化主图标：[`docs/brand/nexaudio-icon-primary.png`](./brand/nexaudio-icon-primary.png)
-- 网站图标：`docs/icon.png`、`docs/favicon.png`
+- 深色主图标：[`docs/brand/nexaudio-icon-dark.png`](./brand/nexaudio-icon-dark.png)
+- 浅色主图标：[`docs/brand/nexaudio-icon-light.png`](./brand/nexaudio-icon-light.png)，由深色正式图标逐像素反色生成
+- 网站图标：`docs/icon-dark.png`、`docs/icon-light.png`、`docs/favicon-dark.png`、`docs/favicon-light.png`
 - 测试群宣传主图：[`docs/brand/nexaudio-social-cover.png`](./brand/nexaudio-social-cover.png)（1200×630）
 - Android 图标：`app/src/main/res/mipmap-*/ic_launcher.png`
 - 生成图标预览：`generated_icons/ic_launcher_*.png`

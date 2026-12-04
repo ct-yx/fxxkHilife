@@ -155,12 +155,12 @@ jobs:
             "channel": "stable",
             "versionName": "${VERSION_NAME}",
             "versionCode": ${VERSION_CODE},
-            "releaseUrl": "https://github.com/ct-yx/fxxkHilife/releases/tag/${TAG}",
-            "apkUrl": "https://github.com/ct-yx/fxxkHilife/releases/download/${TAG}/${APK}",
+            "releaseUrl": "https://github.com/ct-yx/nexaudio/releases/tag/${TAG}",
+            "apkUrl": "https://github.com/ct-yx/nexaudio/releases/download/${TAG}/${APK}",
             "sha256": "${SHA256}",
             "publishedAt": "${PUBLISHED_AT}",
             "minSdk": 26,
-            "notesUrl": "https://github.com/ct-yx/fxxkHilife/releases/tag/${TAG}",
+            "notesUrl": "https://github.com/ct-yx/nexaudio/releases/tag/${TAG}",
             "notes": "See the release notes for this version."
           }
           JSON

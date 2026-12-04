@@ -6,6 +6,6 @@ object BrandIdentity {
     const val CHINESE_NAME = "声域"
     const val DESCRIPTOR = "开源多厂商耳机控制器"
     const val LEGACY_DISPLAY_NAME = "fxxkHilife"
-    const val REPOSITORY_SLUG = "fxxkHilife"
+    const val REPOSITORY_SLUG = "nexaudio"
     const val QQ_GROUP = "1158933825"
 }

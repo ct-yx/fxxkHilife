@@ -207,7 +207,7 @@ class UpdateRepository(
 
     private fun fetchManifest(): UpdateManifest {
         var lastError: UpdateException? = null
-        listOf(MANIFEST_URL, RELEASE_MANIFEST_URL).forEach { source ->
+        listOf(MANIFEST_URL, RELEASE_MANIFEST_URL, LEGACY_MANIFEST_URL, LEGACY_RELEASE_MANIFEST_URL).forEach { source ->
             try {
                 return readManifest(source)
             } catch (error: UpdateException) {
@@ -358,8 +358,10 @@ class UpdateRepository(
     ) : IOException(message)
 
     companion object {
-        private const val MANIFEST_URL = "https://ct-yx.github.io/fxxkHilife/update.json"
-        private const val RELEASE_MANIFEST_URL = "https://github.com/ct-yx/fxxkHilife/releases/latest/download/update.json"
+        private const val MANIFEST_URL = "https://ct-yx.github.io/nexaudio/update.json"
+        private const val RELEASE_MANIFEST_URL = "https://github.com/ct-yx/nexaudio/releases/latest/download/update.json"
+        private const val LEGACY_MANIFEST_URL = "https://ct-yx.github.io/fxxkHilife/update.json"
+        private const val LEGACY_RELEASE_MANIFEST_URL = "https://github.com/ct-yx/fxxkHilife/releases/latest/download/update.json"
         private const val APK_MIME = "application/vnd.android.package-archive"
         private val ALLOWED_HOSTS = setOf(
             "ct-yx.github.io",

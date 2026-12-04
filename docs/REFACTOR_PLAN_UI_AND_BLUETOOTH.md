@@ -43,7 +43,7 @@ RFCOMM/SPP 协议与型号 Adapter
 | P1 删除旧 UI 生产图 | [x] | Compose 页面、主题、基础组件、XML 页面和 AGSL 资源已删除；旧 UI 测试已删除 |
 | P2 原生语义接口 | [x] | `EarbudRuntime`、`RuntimeCommand`、`NativeUiController`、设置/更新接口已建立，并已通过云端接口回归 |
 | P3 Flutter prism_ui 页面 | [~] | 首页、扫描、设备控制、手势、听音统计、设置/日志已写入；仍需设备运行验收 |
-| P4 云端构建 | [x] | Actions [46233216278](https://github.com/ct-yx/fxxkHilife/actions/runs/46233216278) 对最终品牌升级提交 `9315c3e` 已通过 Flutter 分析、UI contract、Gradle 测试和 Debug/Release APK 构建；历史证据记录在 [`UI_REWRITE_STATUS.md`](./UI_REWRITE_STATUS.md) |
+| P4 云端构建 | [x] | Actions [46233216278](https://github.com/ct-yx/nexaudio/actions/runs/46233216278) 对最终品牌升级提交 `9315c3e` 已通过 Flutter 分析、UI contract、Gradle 测试和 Debug/Release APK 构建；历史证据记录在 [`UI_REWRITE_STATUS.md`](./UI_REWRITE_STATUS.md) |
 | P5 默认分支切换 | [x] | GitHub API 已确认默认分支为 `codex/nexaudio-rebrand`；`refactor/v2-alpha` 保留 |
 | P6 真机验收 | [ ] | 本机未发现 Android 设备；启动、扫描、连接、断开、后台重连、能力写入、底部安全区和日志导出仍需使用 Actions artifact 验证 |
 
@@ -178,4 +178,4 @@ ui-contract
 ./gradlew --no-daemon clean test assembleDebug assembleRelease
 ```
 
-当前证据边界：Actions [46233216278](https://github.com/ct-yx/fxxkHilife/actions/runs/46233216278) 已在提交 `9315c3e` 上通过 Flutter 分析、UI contract、Gradle 测试并产出 Debug/Release APK；这证明云端构建链路和静态门禁通过，不证明真实 Android 设备上的首帧布局、底部空白、蓝牙连接、后台重连或无障碍体验已验收。本机当前没有可用 `adb` 设备。
+当前证据边界：Actions [46233216278](https://github.com/ct-yx/nexaudio/actions/runs/46233216278) 已在提交 `9315c3e` 上通过 Flutter 分析、UI contract、Gradle 测试并产出 Debug/Release APK；这证明云端构建链路和静态门禁通过，不证明真实 Android 设备上的首帧布局、底部空白、蓝牙连接、后台重连或无障碍体验已验收。本机当前没有可用 `adb` 设备。
