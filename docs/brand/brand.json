@@ -15,7 +15,8 @@
   "websiteUrl": "https://ct-yx.github.io/nexaudio/",
   "qqGroup": "1158933825",
   "iconSource": "nexaudio-icon-dark.png",
+  "iconSourceReference": "nexaudio-icon-primary.png",
   "iconVariants": ["nexaudio-icon-dark.png", "nexaudio-icon-light.png"],
-  "lightModeStrategy": "invert-dark-asset-rgb-preserve-alpha",
-  "iconVersion": "v2-theme-pairs"
+  "lightModeStrategy": "swap-warm-white-near-black-preserve-orange",
+  "iconVersion": "v3-png-fitted-theme-pairs"
 }
