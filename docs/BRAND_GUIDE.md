@@ -36,7 +36,7 @@ NexAudio 是面向多厂商耳机的开源 Android 控制器。品牌描述产�
 - 深色主图标：[`docs/brand/nexaudio-icon-dark.png`](./brand/nexaudio-icon-dark.png)
 - 浅色主图标：[`docs/brand/nexaudio-icon-light.png`](./brand/nexaudio-icon-light.png)，由深色正式图标逐像素反色生成；只反转 RGB，保留透明度
 - Logo 浅色 SVG：[`docs/brand/nexaudio-mark-light.svg`](./brand/nexaudio-mark-light.svg) 使用同一套深色几何图形和 SVG 颜色反相滤镜，不单独手工改色
-- 网站图标：`docs/icon-dark.png`、`docs/icon-light.png`、`docs/favicon-dark.png`、`docs/favicon-light.png`；主图形使用同一反色源，导出时允许抗锯齿边缘存在少量取整误差
+- 网站图标：`docs/icon-dark.png`、`docs/icon-light.png`、`docs/favicon-dark.png`、`docs/favicon-light.png`；浅色 PNG 逐像素反色对应深色 PNG，只反转 RGB 并保留透明度
 - 测试群宣传主图：[`docs/brand/nexaudio-social-cover.png`](./brand/nexaudio-social-cover.png)（1200×630）
 - Android 图标：`app/src/main/res/mipmap-*/ic_launcher.png`
 - 生成图标预览：`generated_icons/ic_launcher_*.png`
