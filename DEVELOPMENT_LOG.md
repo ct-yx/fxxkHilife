@@ -4,6 +4,15 @@
 >
 > 当前 UI 使用 Flutter Add-to-App + `prism_ui`，连接服务、RFCOMM/SPP 协议和型号适配器仍由原生层负责；本页只记录当前重构分支的可审计状态。
 
+## 当前基线（2026-12-05）
+
+- 当前分支为 `codex/nexaudio-rebrand`，GitHub 默认分支保持一致；代码与品牌资产基线为 [`cbd9c0a`](https://github.com/ct-yx/nexaudio/commit/cbd9c0a5296a49cb2ad746b535a1d90a713989fd)（`fix: fit brand icons from original PNG`）。
+- 最新 Android 云端构建为 Actions [`47364694929`](https://github.com/ct-yx/nexaudio/actions/runs/47364694929)，对应提交 `cbd9c0a`，Flutter 分析、UI contract、Gradle 测试和 Debug/Release APK 构建均成功。
+- Pages 部署为 [`47364694218`](https://github.com/ct-yx/nexaudio/actions/runs/47364694218)，对应同一提交并已成功完成。
+- 当前可供真机验收的产物：[`Release artifact`](https://github.com/ct-yx/nexaudio/actions/runs/47364694929/artifacts/15854669215)（artifact ZIP 22,438,789 bytes）、[`Debug artifact`](https://github.com/ct-yx/nexaudio/actions/runs/47364694929/artifacts/15856426944)（artifact ZIP 67,448,015 bytes）和 [`automated-test-report`](https://github.com/ct-yx/nexaudio/actions/runs/47364694929/artifacts/15854924121)（artifact ZIP 63,874 bytes）。这些大小是 Actions artifact 压缩包大小，不是 APK 文件大小。
+- 已完成的证据仅覆盖源码静态检查、云端构建和 Pages 部署；新 UI 的真实设备首帧、底部安全区、页面错位、蓝牙连接、读回、后台重连和无障碍仍待验收。
+- 当前真机测试基线为 HUAWEI FreeBuds 6i；截至本记录生成时本机 `adb devices` 未发现 Android 设备。验收矩阵和回填模板见 [`docs/REAL_DEVICE_ACCEPTANCE_FREEBUDS_6I.md`](docs/REAL_DEVICE_ACCEPTANCE_FREEBUDS_6I.md)。
+
 ## v4.7.3-brand.2 (2026-12-04)
 
 ### 原始图标拟合与主题资产修正
@@ -22,7 +31,7 @@
 - 网站改为内容优先的 NexAudio 深浅主题单页，使用正式图标的深色/浅色变体、单一暖橙强调色和响应式布局；旧仓库地址只作为更新 fallback。
 - 法律与隐私文档、英文文档、README 和当前状态入口同步到多厂商耳机定位；历史日志和第三方研究快照保留原始事实。
 - 本轮没有新增 Flutter 依赖或引入额外运行时库。APK 包体是否变化以本分支 GitHub Actions 产物为准，不能用文档或图标源稿大小推断最终包体。
-- 最终复核构建为 GitHub Actions [46233216278](https://github.com/ct-yx/nexaudio/actions/runs/46233216278)，对应提交 `9315c3e`；Flutter 分析、UI contract、Gradle 测试以及 Debug/Release APK 构建均通过，产物前缀为 `NexAudio-`，并已将本分支设为 GitHub 默认分支。
+- 上一阶段性复核构建为 GitHub Actions [46233216278](https://github.com/ct-yx/nexaudio/actions/runs/46233216278)，对应提交 `9315c3e`；该记录仅用于历史对照，当前最新证据以本节的 `47364694929` 为准。
 
 ## v4.7.3-ui.2 (2026-11-29)
 
@@ -32,7 +41,7 @@
 - 修复 `SectionHeader` 的 Flutter 语法错误，提交 `e446014` 已推送。
 - 修复所有页面底部大块空白的布局链路：`PrismScaffold` 将 `NavigationBar.height` 传入 `footInset`，`PageScroll` 使用 prism_ui 的 `contentTopPadding` 和 `bottomInset`，不再把顶部安全区当作底部导航栏高度。
 - 新增统一 `EarbudIcon` 自绘图标，首页、设备页、扫描页、保存设备列表和设置页共用双耳机/充电盒图形。
-- GitHub Actions [46161073269](https://github.com/ct-yx/nexaudio/actions/runs/46161073269) 已通过 `git diff --check`、`flutter pub get`、`flutter analyze`、UI contract、Gradle 测试以及 Debug/Release APK 构建。
+- 阶段性构建 GitHub Actions [46161073269](https://github.com/ct-yx/nexaudio/actions/runs/46161073269) 已通过 `git diff --check`、`flutter pub get`、`flutter analyze`、UI contract、Gradle 测试以及 Debug/Release APK 构建；该记录保留作历史对照。
 - Release APK SHA-256=`6781a5f300f70b7752dc839606d56a781405b2daf5954cb969ef4f2b2b788ab0`；Debug APK SHA-256=`64ea52912b9f16ff8399599ff4404c3e1e9a1ba501d21940e78fd0a06529e410`。
 - 构建和静态检查不等于真机 UI 或蓝牙验收；底部安全区、耳机图标、扫描连接、后台重连和无障碍仍需设备实测。
 

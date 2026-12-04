@@ -47,9 +47,9 @@ QQ 交流群：**1158933825**
 ## 当前开发阶段
 
 - Flutter 页面、原生 UI 接口和统一 `EarbudRuntime` 命令入口已建立。
-- GitHub Actions [46233216278](https://github.com/ct-yx/nexaudio/actions/runs/46233216278) 已通过 `flutter pub get`、`flutter analyze`、UI contract、Gradle 测试和 Debug/Release APK 构建；Debug/Release 产物已统一使用 `NexAudio-` 前缀。
-- 当前工具链为 Flutter 3.47.0、AGP 9.1.0、Gradle 9.3.1、Kotlin 2.4.0；`prism_ui v0.1.3` 已固定到仓库内并补齐 Flutter 3.47 导入。Debug APK SHA-256 为 `64ea52912b9f16ff8399599ff4404c3e1e9a1ba501d21940e78fd0a06529e410`，Release APK SHA-256 为 `6781a5f300f70b7752dc839606d56a781405b2daf5954cb969ef4f2b2b788ab0`。
-- 真机启动、扫描、连接、设置读回和后台重连仍需用 Actions artifact 在 Android 设备上验收；当前本机没有连接设备。
+- GitHub Actions [47364694929](https://github.com/ct-yx/nexaudio/actions/runs/47364694929) 已通过 `flutter pub get`、`flutter analyze`、UI contract、Gradle 测试和 Debug/Release APK 构建；Debug/Release 产物已统一使用 `NexAudio-` 前缀。Pages 部署 [47364694218](https://github.com/ct-yx/nexaudio/actions/runs/47364694218) 也已成功。
+- 当前工具链为 Flutter 3.47.0、AGP 9.1.0、Gradle 9.3.1、Kotlin 2.4.0；`prism_ui v0.1.3` 已固定到仓库内并补齐 Flutter 3.47 导入。当前产物从 Actions artifact 获取，APK 文件本身的 SHA-256 待下载后复核。
+- 真机启动、扫描、连接、设置读回和后台重连仍需用 Actions artifact 在 Android 设备上验收；当前本机没有连接设备。验收基线为 FreeBuds 6i，详见 [`docs/REAL_DEVICE_ACCEPTANCE_FREEBUDS_6I.md`](./docs/REAL_DEVICE_ACCEPTANCE_FREEBUDS_6I.md)。
 - GitHub 默认分支已经切换为 `codex/nexaudio-rebrand`；旧分支保留。
 
 ---
@@ -86,11 +86,11 @@ NexAudio｜声域是一个第三方、开源、离线的多厂商耳机控制面
 ## 已支持 / 计划验证的设备
 
 > “支持”表示项目中已有型号识别与能力表，实际功能会因耳机固件、地区版本、系统蓝牙栈而有差异。
-> **目前实测重点：FreeBuds 6i。其他型号非常需要测试者反馈。**
+> **当前验收基线：FreeBuds 6i。新 UI 真机验收尚未完成，其他型号需要测试者反馈。**
 
 | 设备 | 当前状态 | 说明 |
 |------|----------|------|
-| HUAWEI FreeBuds 6i | 已实测 | 主要开发与验证设备，ANC/手势/电量/低延迟/音质偏好等功能持续调优中 |
+| HUAWEI FreeBuds 6i | 协议基线 / 新 UI 待验收 | 主要开发设备；ANC/手势/电量/低延迟/音质偏好等既有链路已登记，新 UI 需要按矩阵重新验收 |
 | HUAWEI FreeBuds 7i | 临时保守适配，待完整适配 | 保留保守能力表以降低初始化压力，并隐藏未确认可用的自动暂停选项；完整适配需要更多实机日志 |
 | HUAWEI FreeBuds 5i | 已适配能力表，待更多实测 | 支持 ANC、ANC 强度、手势、音质偏好、低延迟等能力 |
 | HUAWEI FreeBuds 3 | 已迁移上游能力表，待 Android 实测 | 电量、佩戴状态、双击动作、语音语言；SPP channel 1 |
@@ -142,14 +142,12 @@ NexAudio｜声域是一个第三方、开源、离线的多厂商耳机控制面
 
 ## 构建
 
-```bash
-git clone https://github.com/ct-yx/nexaudio.git
-cd nexaudio
-cd flutter_ui && flutter pub get && cd ..
-./gradlew :app:assembleDebug
-```
+Android 构建只通过 GitHub Actions 执行；开发构建从 Actions artifact 获取，正式版本从 Releases 获取。本地仅执行不依赖 Android SDK 的静态检查：
 
-分支和标签构建由 GitHub Actions 执行；开发构建从 Actions artifact 获取，正式版本从 Releases 获取。
+```bash
+git diff --check
+python3 scripts/validate_ui_contract.py
+```
 
 ---
 

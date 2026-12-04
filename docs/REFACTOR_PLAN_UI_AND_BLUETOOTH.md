@@ -7,6 +7,22 @@
 
 当前状态的简明入口：[`UI_REWRITE_STATUS.md`](./UI_REWRITE_STATUS.md)。本计划保留架构约束和后续验收清单，不再重复维护另一份版本摘要。
 
+## 当前执行基线（2026-12-05）
+
+- 本轮代码与品牌资产基线为 [`cbd9c0a`](https://github.com/ct-yx/nexaudio/commit/cbd9c0a5296a49cb2ad746b535a1d90a713989fd)，分支和 GitHub 默认分支均为 `codex/nexaudio-rebrand`。
+- Android Actions [`47364694929`](https://github.com/ct-yx/nexaudio/actions/runs/47364694929) 与 Pages 部署 [`47364694218`](https://github.com/ct-yx/nexaudio/actions/runs/47364694218) 均成功；这只证明云端/静态门禁和部署链路，不证明真机 UI 或蓝牙行为。
+- 当前真机测试基线为 FreeBuds 6i；本机没有可用 `adb` 设备。P1 测试矩阵见 [`REAL_DEVICE_ACCEPTANCE_FREEBUDS_6I.md`](./REAL_DEVICE_ACCEPTANCE_FREEBUDS_6I.md)。
+
+| 当前阶段 | 状态 | 证据边界 |
+| --- | --- | --- |
+| P0 文档基线 | [x] | 当前提交、Actions、Pages、FreeBuds 6i 基线已记录；未验收项已标出 |
+| P1 FreeBuds 6i 真机闭环 | [ ] | 等待 Android 手机、耳机和 Debug artifact 现场验收 |
+| P2 真机结果驱动的 UI 修正 | [ ] | 依赖 P1 截图和失败分类 |
+| P3 性能与包体基线 | [ ] | 依赖同一台真机的启动、帧时间、内存和 APK 文件数据 |
+| P4 连接 API / 能力契约收口 | [ ] | 依赖 P1 发现的真实协议问题；现有语义接缝继续保留 |
+| P5 新型号与国产厂商扩展 | [ ] | 排在 FreeBuds 6i 真机闭环和 P4 之后 |
+| P6 发布与持续维护 | [ ] | 依赖 P2、P3、P4 的证据和复核清单 |
+
 ## 1. 这次重构解决什么问题
 
 旧规划把页面、主题、渲染效果、状态和连接代码放在同一条迁移链上，导致页面改动会牵动蓝牙实现。新规划只保留一条依赖方向：
@@ -35,7 +51,9 @@ RFCOMM/SPP 协议与型号 Adapter
 4. 连接服务、Quick Settings Tile 和 Flutter 页面共用同一个连接管理器和设备控制入口。
 5. 旧 Compose 页面、旧 ViewModel、旧 surface/主题实现不回流生产代码。
 
-## 2. 当前完成状态
+## 2. UI 重构里程碑
+
+下表记录 UI 重构本身的历史里程碑；当前执行顺序和依赖以本文顶部的“当前执行基线”为准。
 
 | 阶段 | 状态 | 证据 / 未完成项 |
 | --- | --- | --- |
@@ -43,9 +61,9 @@ RFCOMM/SPP 协议与型号 Adapter
 | P1 删除旧 UI 生产图 | [x] | Compose 页面、主题、基础组件、XML 页面和 AGSL 资源已删除；旧 UI 测试已删除 |
 | P2 原生语义接口 | [x] | `EarbudRuntime`、`RuntimeCommand`、`NativeUiController`、设置/更新接口已建立，并已通过云端接口回归 |
 | P3 Flutter prism_ui 页面 | [~] | 首页、扫描、设备控制、手势、听音统计、设置/日志已写入；仍需设备运行验收 |
-| P4 云端构建 | [x] | Actions [46233216278](https://github.com/ct-yx/nexaudio/actions/runs/46233216278) 对最终品牌升级提交 `9315c3e` 已通过 Flutter 分析、UI contract、Gradle 测试和 Debug/Release APK 构建；历史证据记录在 [`UI_REWRITE_STATUS.md`](./UI_REWRITE_STATUS.md) |
+| P4 云端构建 | [x] | 当前 Actions [47364694929](https://github.com/ct-yx/nexaudio/actions/runs/47364694929) 对提交 `cbd9c0a` 已通过 Flutter 分析、UI contract、Gradle 测试和 Debug/Release APK 构建；旧运行记录只作历史对照 |
 | P5 默认分支切换 | [x] | GitHub API 已确认默认分支为 `codex/nexaudio-rebrand`；`refactor/v2-alpha` 保留 |
-| P6 真机验收 | [ ] | 本机未发现 Android 设备；启动、扫描、连接、断开、后台重连、能力写入、底部安全区和日志导出仍需使用 Actions artifact 验证 |
+| 历史 P6 真机验收 | [ ] | 尚未完成；当前对应执行计划的 P1 FreeBuds 6i 真机闭环 |
 
 ## 3. 代码职责
 
@@ -178,4 +196,4 @@ ui-contract
 ./gradlew --no-daemon clean test assembleDebug assembleRelease
 ```
 
-当前证据边界：Actions [46233216278](https://github.com/ct-yx/nexaudio/actions/runs/46233216278) 已在提交 `9315c3e` 上通过 Flutter 分析、UI contract、Gradle 测试并产出 Debug/Release APK；这证明云端构建链路和静态门禁通过，不证明真实 Android 设备上的首帧布局、底部空白、蓝牙连接、后台重连或无障碍体验已验收。本机当前没有可用 `adb` 设备。
+当前证据边界：Actions [47364694929](https://github.com/ct-yx/nexaudio/actions/runs/47364694929) 已在提交 `cbd9c0a` 上通过 Flutter 分析、UI contract、Gradle 测试并产出 Debug/Release artifact；这证明云端构建链路和静态门禁通过，不证明真实 Android 设备上的首帧布局、底部空白、蓝牙连接、后台重连或无障碍体验已验收。本机当前没有可用 `adb` 设备。

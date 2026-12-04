@@ -1,12 +1,20 @@
 # NexAudio 新 UI 当前状态
 
-> 更新时间：2026-11-29
+> 更新时间：2026-12-05
 > 当前分支：`codex/nexaudio-rebrand`
 > GitHub 默认分支：`codex/nexaudio-rebrand`
 
 这是当前 UI 重写的唯一状态入口。旧 Compose、玻璃渲染和壁纸路线只在
 [`DEVELOPMENT_LOG_LEGACY.md`](./DEVELOPMENT_LOG_LEGACY.md)、[`docs/UI_BASELINE.md`](./UI_BASELINE.md)
 和 [`docs/UI_ERROR_REPORT.md`](./UI_ERROR_REPORT.md) 中作为历史记录保留。
+
+## 当前基线
+
+- 代码与品牌资产基线：[`cbd9c0a`](https://github.com/ct-yx/nexaudio/commit/cbd9c0a5296a49cb2ad746b535a1d90a713989fd)。
+- Android 云端构建：Actions [`47364694929`](https://github.com/ct-yx/nexaudio/actions/runs/47364694929)，成功；Pages 部署：[`47364694218`](https://github.com/ct-yx/nexaudio/actions/runs/47364694218)，成功。
+- Debug artifact：[`15856426944`](https://github.com/ct-yx/nexaudio/actions/runs/47364694929/artifacts/15856426944)；Release artifact：[`15854669215`](https://github.com/ct-yx/nexaudio/actions/runs/47364694929/artifacts/15854669215)；报告：[`15854924121`](https://github.com/ct-yx/nexaudio/actions/runs/47364694929/artifacts/15854924121)。记录中的大小均为 Actions artifact ZIP 大小，不能当作 APK 文件大小。
+- 云端和静态门禁已通过；真机 UI、连接、读回、后台重连和无障碍尚未通过验收。当前真机基线为 HUAWEI FreeBuds 6i，本机当前没有可用 `adb` 设备。
+- P1 验收路径和结果表见 [`REAL_DEVICE_ACCEPTANCE_FREEBUDS_6I.md`](./REAL_DEVICE_ACCEPTANCE_FREEBUDS_6I.md)。
 
 ## 当前架构
 
@@ -44,7 +52,7 @@ EarbudConnectionManager / RFCOMM-SPP / 型号适配器
 
 ## 云端构建证据
 
-品牌升级分支最新构建：Run [`46233216278`](https://github.com/ct-yx/nexaudio/actions/runs/46233216278)，提交 `9315c3e`，Flutter 分析、UI contract、Gradle 测试和 Debug/Release APK 全部成功。产物名称为：
+品牌升级分支当前构建：Run [`47364694929`](https://github.com/ct-yx/nexaudio/actions/runs/47364694929)，提交 `cbd9c0a`，Flutter 分析、UI contract、Gradle 测试和 Debug/Release APK 全部成功。产物名称为：
 
 ```text
 NexAudio-UI_GLASS_BITMAP_FIX_V1-v4.7.3-107
@@ -52,26 +60,7 @@ NexAudio-debug-UI_GLASS_BITMAP_FIX_V1-v4.7.3-107
 automated-test-report-UI_GLASS_BITMAP_FIX_V1-v4.7.3-107
 ```
 
-Run 46233216278 的 Release APK 为 22,443,055 bytes，Debug APK 为 67,452,210 bytes。当前构建没有新增 Flutter 运行时依赖；包体主要来自 Flutter Engine、Dart AOT 和多 ABI 原生库。
-
-以下是重构起点提交的历史构建证据，保留用于对照：
-
-Run [`46161073269`](https://github.com/ct-yx/nexaudio/actions/runs/46161073269)
-对应提交 [`e446014`](https://github.com/ct-yx/nexaudio/commit/e446014e690b43b4d5dfe2f025ee1026c06a7ab3)，以下步骤均通过：
-
-```text
-git diff --check
-flutter pub get
-flutter analyze
-python3 scripts/validate_ui_contract.py
-./gradlew --no-daemon clean test assembleDebug assembleRelease
-```
-
-产物：
-
-- Release APK：[`fxxkHilife-UI_GLASS_BITMAP_FIX_V1-v4.7.3-107`](https://github.com/ct-yx/nexaudio/actions/runs/46161073269/artifacts/15269473167)，SHA-256 `6781a5f300f70b7752dc839606d56a781405b2daf5954cb969ef4f2b2b788ab0`
-- Debug APK：[`fxxkHilife-debug-UI_GLASS_BITMAP_FIX_V1-v4.7.3-107`](https://github.com/ct-yx/nexaudio/actions/runs/46161073269/artifacts/15269782117)，SHA-256 `64ea52912b9f16ff8399599ff4404c3e1e9a1ba501d21940e78fd0a06529e410`
-- 自动化报告：[`automated-test-report`](https://github.com/ct-yx/nexaudio/actions/runs/46161073269/artifacts/15269896723)
+Run 47364694929 的 Actions artifact ZIP 大小为：Release 22,438,789 bytes、Debug 67,448,015 bytes、自动化报告 63,874 bytes。当前构建没有新增 Flutter 运行时依赖；包体主要来自 Flutter Engine、Dart AOT 和多 ABI 原生库。APK 文件本身的大小和 SHA-256 尚未在本地下载复核。
 
 云端构建证明源码能通过 Flutter 分析、静态契约、JVM 测试和 Android 打包。它不证明真实设备上的首帧布局、底部空白、蓝牙连接、后台重连或无障碍体验已经验收。
 
