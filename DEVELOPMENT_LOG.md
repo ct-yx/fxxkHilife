@@ -7,9 +7,10 @@
 ## 当前基线（2026-12-05）
 
 - 当前分支为 `codex/nexaudio-rebrand`，GitHub 默认分支保持一致；代码与品牌资产基线为 [`cbd9c0a`](https://github.com/ct-yx/nexaudio/commit/cbd9c0a5296a49cb2ad746b535a1d90a713989fd)（`fix: fit brand icons from original PNG`）。
-- 最新 Android 云端构建为 Actions [`47364694929`](https://github.com/ct-yx/nexaudio/actions/runs/47364694929)，对应提交 `cbd9c0a`，Flutter 分析、UI contract、Gradle 测试和 Debug/Release APK 构建均成功。
-- Pages 部署为 [`47364694218`](https://github.com/ct-yx/nexaudio/actions/runs/47364694218)，对应同一提交并已成功完成。
-- 当前可供真机验收的产物：[`Release artifact`](https://github.com/ct-yx/nexaudio/actions/runs/47364694929/artifacts/15854669215)（artifact ZIP 22,438,789 bytes）、[`Debug artifact`](https://github.com/ct-yx/nexaudio/actions/runs/47364694929/artifacts/15856426944)（artifact ZIP 67,448,015 bytes）和 [`automated-test-report`](https://github.com/ct-yx/nexaudio/actions/runs/47364694929/artifacts/15854924121)（artifact ZIP 63,874 bytes）。这些大小是 Actions artifact 压缩包大小，不是 APK 文件大小。
+- 最新 Android 云端构建为 Actions [`47407484939`](https://github.com/ct-yx/nexaudio/actions/runs/47407484939)，对应 CI 运行时升级提交 `d5e2bac`，Flutter 分析、UI contract、Gradle 测试和 Debug/Release APK 构建均成功。
+- Pages 部署为 [`47407481599`](https://github.com/ct-yx/nexaudio/actions/runs/47407481599)，对应同一 CI 基线并已成功完成。
+- 当前可供真机验收的产物：[`Release artifact`](https://github.com/ct-yx/nexaudio/actions/runs/47407484939/artifacts/15879674187)（artifact ZIP 22,438,790 bytes）、[`Debug artifact`](https://github.com/ct-yx/nexaudio/actions/runs/47407484939/artifacts/15879564267)（artifact ZIP 67,448,015 bytes）和 [`automated-test-report`](https://github.com/ct-yx/nexaudio/actions/runs/47407484939/artifacts/15881470336)（artifact ZIP 63,812 bytes）。这些大小是 Actions artifact 压缩包大小，不是 APK 文件大小。
+- 本轮已将 `checkout`、`setup-java`、`cache`、`upload-artifact` 和 `setup-android` 升级到当前主线版本；该构建不再出现 Node.js 20 或 `setup-java@v4` 弃用警告。Android SDK、AGP、Kotlin 模板的独立弃用提示仍记录为后续工具链任务。
 - 已完成的证据仅覆盖源码静态检查、云端构建和 Pages 部署；新 UI 的真实设备首帧、底部安全区、页面错位、蓝牙连接、读回、后台重连和无障碍仍待验收。
 - 当前真机测试基线为 HUAWEI FreeBuds 6i；截至本记录生成时本机 `adb devices` 未发现 Android 设备。验收矩阵和回填模板见 [`docs/REAL_DEVICE_ACCEPTANCE_FREEBUDS_6I.md`](docs/REAL_DEVICE_ACCEPTANCE_FREEBUDS_6I.md)。
 

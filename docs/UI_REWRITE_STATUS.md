@@ -11,8 +11,8 @@
 ## 当前基线
 
 - 代码与品牌资产基线：[`cbd9c0a`](https://github.com/ct-yx/nexaudio/commit/cbd9c0a5296a49cb2ad746b535a1d90a713989fd)。
-- Android 云端构建：Actions [`47364694929`](https://github.com/ct-yx/nexaudio/actions/runs/47364694929)，成功；Pages 部署：[`47364694218`](https://github.com/ct-yx/nexaudio/actions/runs/47364694218)，成功。
-- Debug artifact：[`15856426944`](https://github.com/ct-yx/nexaudio/actions/runs/47364694929/artifacts/15856426944)；Release artifact：[`15854669215`](https://github.com/ct-yx/nexaudio/actions/runs/47364694929/artifacts/15854669215)；报告：[`15854924121`](https://github.com/ct-yx/nexaudio/actions/runs/47364694929/artifacts/15854924121)。记录中的大小均为 Actions artifact ZIP 大小，不能当作 APK 文件大小。
+- Android 云端构建：Actions [`47407484939`](https://github.com/ct-yx/nexaudio/actions/runs/47407484939)，成功；Pages 部署：[`47407481599`](https://github.com/ct-yx/nexaudio/actions/runs/47407481599)，成功。
+- Debug artifact：[`15879564267`](https://github.com/ct-yx/nexaudio/actions/runs/47407484939/artifacts/15879564267)；Release artifact：[`15879674187`](https://github.com/ct-yx/nexaudio/actions/runs/47407484939/artifacts/15879674187)；报告：[`15881470336`](https://github.com/ct-yx/nexaudio/actions/runs/47407484939/artifacts/15881470336)。记录中的大小均为 Actions artifact ZIP 大小，不能当作 APK 文件大小。
 - 云端和静态门禁已通过；真机 UI、连接、读回、后台重连和无障碍尚未通过验收。当前真机基线为 HUAWEI FreeBuds 6i，本机当前没有可用 `adb` 设备。
 - P1 验收路径和结果表见 [`REAL_DEVICE_ACCEPTANCE_FREEBUDS_6I.md`](./REAL_DEVICE_ACCEPTANCE_FREEBUDS_6I.md)。
 
@@ -52,7 +52,7 @@ EarbudConnectionManager / RFCOMM-SPP / 型号适配器
 
 ## 云端构建证据
 
-品牌升级分支当前构建：Run [`47364694929`](https://github.com/ct-yx/nexaudio/actions/runs/47364694929)，提交 `cbd9c0a`，Flutter 分析、UI contract、Gradle 测试和 Debug/Release APK 全部成功。产物名称为：
+品牌升级分支当前构建：Run [`47407484939`](https://github.com/ct-yx/nexaudio/actions/runs/47407484939)，CI 运行时升级提交 `d5e2bac`，Flutter 分析、UI contract、Gradle 测试和 Debug/Release APK 全部成功。产物名称为：
 
 ```text
 NexAudio-UI_GLASS_BITMAP_FIX_V1-v4.7.3-107
@@ -60,7 +60,7 @@ NexAudio-debug-UI_GLASS_BITMAP_FIX_V1-v4.7.3-107
 automated-test-report-UI_GLASS_BITMAP_FIX_V1-v4.7.3-107
 ```
 
-Run 47364694929 的 Actions artifact ZIP 大小为：Release 22,438,789 bytes、Debug 67,448,015 bytes、自动化报告 63,874 bytes。当前构建没有新增 Flutter 运行时依赖；包体主要来自 Flutter Engine、Dart AOT 和多 ABI 原生库。APK 文件本身的大小和 SHA-256 尚未在本地下载复核。
+Run 47407484939 的 Actions artifact ZIP 大小为：Release 22,438,790 bytes、Debug 67,448,015 bytes、自动化报告 63,812 bytes。当前构建没有新增 Flutter 运行时依赖；包体主要来自 Flutter Engine、Dart AOT 和多 ABI 原生库。APK 文件本身的大小和 SHA-256 尚未在本地下载复核。
 
 云端构建证明源码能通过 Flutter 分析、静态契约、JVM 测试和 Android 打包。它不证明真实设备上的首帧布局、底部空白、蓝牙连接、后台重连或无障碍体验已经验收。
 

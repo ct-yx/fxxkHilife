@@ -4,7 +4,7 @@
 
 ## 当前版本
 - **当前正式发布：v4.6.0** (versionCode=103, 2026-08-18；标准 Material 3 UI、普通壁纸背景和深色模式亮度处理已发布)
-- **当前开发测试：v4.7.3** (versionCode=107；`codex/nexaudio-rebrand` 的 Flutter `prism_ui` UI 重写构建，提交 `cbd9c0a`；Actions `47364694929` 和 Pages `47364694218` 已成功，真机 UI/连接验收未完成)
+- **当前开发测试：v4.7.3** (versionCode=107；`codex/nexaudio-rebrand` 的 Flutter `prism_ui` UI 重写构建，代码与品牌资产基线 `cbd9c0a`、CI 运行时基线 `d5e2bac`；Actions `47407484939` 和 Pages `47407481599` 已成功，真机 UI/连接验收未完成)
 - **上一公开版本：v4.3.10** (versionCode=98, 2026-08-14；BT 重构后的首个大版本，BT-0 至 BT-4 已完成，BT-4 定向实机门已通过)
 
 ## v4.3.10 发布基线

@@ -14,7 +14,7 @@
 | 耳机型号 | HUAWEI FreeBuds 6i |
 | 耳机固件 |  |
 | App 版本 / versionCode | v4.7.3 / 107 |
-| 安装包来源 | Actions `47364694929` Debug artifact |
+| 安装包来源 | Actions `47407484939` Debug artifact |
 | 测试日期 |  |
 | 测试人 |  |
 

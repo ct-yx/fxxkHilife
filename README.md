@@ -47,7 +47,7 @@ QQ 交流群：**1158933825**
 ## 当前开发阶段
 
 - Flutter 页面、原生 UI 接口和统一 `EarbudRuntime` 命令入口已建立。
-- GitHub Actions [47364694929](https://github.com/ct-yx/nexaudio/actions/runs/47364694929) 已通过 `flutter pub get`、`flutter analyze`、UI contract、Gradle 测试和 Debug/Release APK 构建；Debug/Release 产物已统一使用 `NexAudio-` 前缀。Pages 部署 [47364694218](https://github.com/ct-yx/nexaudio/actions/runs/47364694218) 也已成功。
+- GitHub Actions [47407484939](https://github.com/ct-yx/nexaudio/actions/runs/47407484939) 已通过 `flutter pub get`、`flutter analyze`、UI contract、Gradle 测试和 Debug/Release APK 构建；Debug/Release 产物已统一使用 `NexAudio-` 前缀。Pages 部署 [47407481599](https://github.com/ct-yx/nexaudio/actions/runs/47407481599) 也已成功。
 - 当前工具链为 Flutter 3.47.0、AGP 9.1.0、Gradle 9.3.1、Kotlin 2.4.0；`prism_ui v0.1.3` 已固定到仓库内并补齐 Flutter 3.47 导入。当前产物从 Actions artifact 获取，APK 文件本身的 SHA-256 待下载后复核。
 - 真机启动、扫描、连接、设置读回和后台重连仍需用 Actions artifact 在 Android 设备上验收；当前本机没有连接设备。验收基线为 FreeBuds 6i，详见 [`docs/REAL_DEVICE_ACCEPTANCE_FREEBUDS_6I.md`](./docs/REAL_DEVICE_ACCEPTANCE_FREEBUDS_6I.md)。
 - GitHub 默认分支已经切换为 `codex/nexaudio-rebrand`；旧分支保留。
